@@ -357,7 +357,7 @@ function App() {
           <a className="chr-hover" data-chr-contact="GitHub" href="https://github.com/newflux" target="_blank" rel="noopener noreferrer" aria-label="GitHub"></a>
           <a className="chr-hover" data-chr-contact="LinkedIn" href="https://www.linkedin.com/in/meflux/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"></a>
         </nav>
-        <a className="contact-mail" id="contact-mail" href="mailto:santoshv.live@gmail.com">santoshv.live@gmail.com</a>
+        <a className="contact-mail" id="contact-mail" href="mailto:santoshv@cogniwire.tech">santoshv@cogniwire.tech</a>
       </div>
     </div>
   </section>
@@ -367,8 +367,8 @@ function App() {
     <div className="footer-content" id="footer-content">
       <div className="footer-top">
         <div className="footer-top-col">
-          <a className="chr-hover footer-mail" data-chr-footer="santoshv.live@gmail.com"
-            href="mailto:santoshv.live@gmail.com" aria-label="Send an email"></a>
+          <a className="chr-hover footer-mail" data-chr-footer="santoshv@cogniwire.tech"
+            href="mailto:santoshv@cogniwire.tech" aria-label="Send an email"></a>
           <span className="chr-hover footer-date" data-chr-footer="© 2026"></span>
         </div>
         <nav className="footer-top-col" aria-label="Social links">
