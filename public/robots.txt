@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /jesko_hero
+
+Sitemap: https://santosh-v-portfolio.vercel.app/sitemap.xml
