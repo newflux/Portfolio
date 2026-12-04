@@ -71,7 +71,7 @@ export default function EyeHero() {
           100% { transform: scale(1)    translate(0, 0); }
         }
         .sv-name-static {
-          font-family: 'other', sans-serif;
+          font-family: 'Instrument Serif', sans-serif; font-style: italic;
           font-size: clamp(3.5rem, 12vw, 12rem);
           letter-spacing: -0.02em;
           font-weight: normal;

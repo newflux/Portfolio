@@ -330,7 +330,7 @@ function App() {
       </div>
 
       <div className="contact-frame" id="contact-frame">
-        <img className="contact-frame-img" id="contact-frame-img" src="assets/images/art/Untitled2.png" alt=""
+        <img className="contact-frame-img" id="contact-frame-img" src="assets/images/art/eeg.webp" alt=""
           loading="lazy" decoding="async" />
         <span className="frame-corner tl"></span>
         <span className="frame-corner tr"></span>
@@ -344,7 +344,7 @@ function App() {
       </div>
 
       <div className="contact-frame" id="contact-frame-2">
-        <img className="contact-frame-img" id="contact-frame-img-2" src="assets/images/art/Untitled1.png" alt=""
+        <img className="contact-frame-img" id="contact-frame-img-2" src="assets/images/art/neural.webp" alt=""
           loading="lazy" decoding="async" />
         <span className="frame-corner tl"></span>
         <span className="frame-corner tr"></span>
