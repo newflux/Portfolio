@@ -1879,8 +1879,8 @@ function setupProjectsSection() {
 
   const PROJECTS = {
     'cogniwire': {
-      desc: "Architected and engineered the entire frontend presence using GSAP for high-performance animations. This marked my foundational entry into deep frontend engineering, transforming static ideas into a dynamic, interactive web experience.",
-      category: 'Frontend Engineering', year: '2025', tags: ['GSAP', 'Web Design', 'Frontend'],
+      desc: "My company. As Founder & CEO, I lead Cogniwire's mission to build brain-computer interfaces that change how people interact with technology, spanning neurotech hardware, signal-processing software and the brand itself. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
+      category: 'Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
       link: 'https://cogniwire.tech',
       images: ['assets/images/projects/Cogniwire/1.png', 'assets/images/projects/Cogniwire/2.png', 'assets/images/projects/Cogniwire/3.png']
     },
@@ -1893,7 +1893,7 @@ function setupProjectsSection() {
     'rehave': {
       desc: "My most ambitious hardware-software crossover. Designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.",
       category: 'Neurotech Hardware', year: '2026', tags: ['PCB Design', 'CAD', 'Hardware'],
-      images: ['assets/images/projects/Rehave/1.PNG', 'assets/images/projects/Rehave/2.png', 'assets/images/projects/Rehave/3.png', 'assets/images/projects/Rehave/4.png', 'assets/images/projects/Rehave/5.png']
+      images: ['assets/images/projects/Rehave/1.png', 'assets/images/projects/Rehave/2.png', 'assets/images/projects/Rehave/3.png', 'assets/images/projects/Rehave/4.png', 'assets/images/projects/Rehave/5.png', 'assets/images/projects/Rehave/6.png']
     },
     'aura-exe': {
       desc: "A 3-iteration neuro-analysis ecosystem. Evolved from a Vue web app, to a React/Electron hybrid, into a blazing-fast C++ standalone application. Leveraged DSP and ML algorithms to decode raw brain signals in real-time and generate analytical PDF reports, backed by Supabase auth and 3D visualizers.",
@@ -1901,8 +1901,9 @@ function setupProjectsSection() {
       images: ['assets/images/projects/AuraExe/1.png', 'assets/images/projects/AuraExe/2.png', 'assets/images/projects/AuraExe/3.png', 'assets/images/projects/AuraExe/4.png']
     },
     'matha-app': {
-      desc: "A complete, production-ready mobile application built in React Native. Fully architected the frontend to handle secure payments, seamless bookings, receipt generation, and real-time data analytics, ready for imminent PlayStore deployment.",
+      desc: "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. Built in React Native, I architected the full frontend: secure payments, seamless bookings, receipt generation and real-time analytics.",
       category: 'Mobile Application', year: '2026', tags: ['React Native', 'Mobile Dev', 'Payments'],
+      link: 'https://play.google.com/store/apps/details?id=com.muttmobile&hl=en',
       images: ['assets/images/projects/MathaApp/1.png', 'assets/images/projects/MathaApp/2.png', 'assets/images/projects/MathaApp/3.png']
     },
     'kharosthi': {
@@ -1916,10 +1917,11 @@ function setupProjectsSection() {
       link: 'https://www.youtube.com/watch?v=HwEFCBI_ZVM',
       images: ['assets/images/projects/YanamRobo/1.jpg']
     },
-    'yolo': {
-      desc: "An IoT and computer vision ecosystem designed for emergency response. Deployed advanced object detection (YOLO) to track vehicle license plates in real-time, autonomously triggering alerts to nearby hospitals upon detecting accidents.",
-      category: 'IoT & Computer Vision', year: '2023', tags: ['YOLO', 'IoT', 'Computer Vision'],
-      images: ['assets/images/projects/YOLO/1.jpg']
+    'envisys': {
+      desc: "Designed and developed the company website for Envisys Technologies, a Bengaluru manufacturer of environmental test chambers for aerospace, automotive and defense. A fast product site covering their full chamber range, testing services, rentals and after-sales support.",
+      category: 'Company Website', year: '2026', tags: ['Web Design', 'Frontend', 'Product Site'],
+      link: 'https://envisystech.com',
+      images: ['assets/images/projects/Envisys/1.jpg', 'assets/images/projects/Envisys/2.webp']
     }
   };
 
