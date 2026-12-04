@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react';
 import EyeHero from './EyeHero';
+import PortalShader from './PortalShader';
 
 const scripts = [
   'js/i18n.js',
-  'js/core-renderer.js',
-  'js/hero-project.js',
   'js/vendor/gsap.min.js',
   'js/vendor/ScrollTrigger.min.js',
   'js/vendor/lenis.min.js',
@@ -57,7 +56,7 @@ function App() {
   <div className="scroll-wrap" id="scroll-wrap">
     <section className="hero" id="hero">
       <h1 className="sr-only" >Santosh V., Founder & CEO of Cogniwire, building Brain-Computer Interfaces (BCI), embedded systems and highly interactive web experiences in Bangalore, India.</h1>
-      <div className="hero-canvas" id="hero-canvas"></div>
+      <div className="hero-canvas" id="hero-canvas"><PortalShader /></div>
       <EyeHero />
       <div className="hero-content">
         <div className="hero-tagline" id="hero-tagline">

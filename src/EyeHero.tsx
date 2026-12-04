@@ -71,14 +71,20 @@ export default function EyeHero() {
           100% { transform: scale(1)    translate(0, 0); }
         }
         .sv-name-static {
-          font-family: 'Instrument Serif', sans-serif; font-style: italic;
-          font-size: clamp(3.5rem, 12vw, 12rem);
-          letter-spacing: -0.02em;
+          font-family: 'Rozha One', serif;
+          font-size: clamp(5rem, 19vw, 19rem);
           font-weight: normal;
-          color: #f0f0f0;
-          text-shadow: 0 4px 25px rgba(0,0,0,0.35);
+          color: #f4efe6;
+          text-shadow: 0 6px 30px rgba(0,0,0,0.35);
           margin: 0;
-          line-height: 1;
+          line-height: 1.05;
+        }
+        .sv-name-sub {
+          margin: -0.6rem 0 0;
+          font-family: 'Instrument Serif', serif; font-style: italic;
+          font-size: clamp(1.1rem, 2.2vw, 2rem);
+          color: #f4efe6;
+          text-shadow: 0 2px 14px rgba(0,0,0,0.45);
         }
         #eye-portal {
           will-change: transform, opacity;
@@ -131,18 +137,19 @@ export default function EyeHero() {
           </svg>
         ))}
 
-        {/* ── Layer 3: Santosh V. text — some clouds naturally cover parts of it for depth ── */}
+        {/* ── Layer 3: name, in front of the man so the Devanagari stays legible ── */}
         <div
           ref={nameRef}
           style={{
             position: 'absolute',
-            top: '60%',
+            top: '50%',
             width: '100%',
             textAlign: 'center',
-            zIndex: 2,
+            zIndex: 5,
           }}
         >
-          <h1 className="sv-name-static">Santosh V.</h1>
+          <p className="sv-name-static" lang="sa" aria-hidden="true">सन्तोष</p>
+          <p className="sv-name-sub" aria-hidden="true">Santosh V. — Founder &amp; CEO, Cogniwire</p>
         </div>
 
         {/* ── Layer 4: The Man (Clean Cutout) ──

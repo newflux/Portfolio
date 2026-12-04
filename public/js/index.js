@@ -57,38 +57,7 @@ if (!mustSkip) {
   }, { once: true });
 }
 
-let _shaderStarted = false;
-function startShader() {
-  if (_shaderStarted) return;
-  _shaderStarted = true;
-
-  const projectData = window._heroProjectData;
-  if (!projectData) {
-    console.error('Hero project data not found!');
-    return;
-  }
-
-  const blob = new Blob([JSON.stringify(projectData)], { type: 'application/json' });
-  const blobUrl = URL.createObjectURL(blob);
-  const container = document.getElementById('hero-canvas');
-  
-  if (container) {
-    container.setAttribute('data-cr-project-src', blobUrl);
-    CoreRenderer.init().then(() => {
-      URL.revokeObjectURL(blobUrl);
-      
-      const e = new MouseEvent('mousemove', {
-        clientX: lastMouseX,
-        clientY: lastMouseY,
-        bubbles: true
-      });
-      window.dispatchEvent(e);
-      window.dispatchEvent(new Event('scroll'));
-    }).catch(err => {
-      console.error('CoreRenderer init failed:', err);
-    });
-  }
-}
+function startShader() {}
 
 gsap.registerPlugin(ScrollTrigger);
 
