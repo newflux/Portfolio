@@ -58,9 +58,15 @@
     return words;
   }
 
+  // Glyphs that fonts render inconsistently are drawn as inline SVG instead.
+  const svg = (d, rot) => '<svg class="roll-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"' +
+    (rot ? ' style="transform:rotate(' + rot + 'deg)"' : '') + '><path d="' + d + '"/></svg>';
+  const ARROW = 'M4 12h15M13 6l6 6-6 6';
+  const ICONS = { '🡲': svg(ARROW), '🡺': svg(ARROW), '🡼': svg(ARROW, -135), '🞣': svg('M12 3v18M3 12h18') };
+
   // Rolling-letter links: each character gets a top copy and a bottom copy that swap on hover (CSS does the roll).
   function buildRoll(el, text) {
-    const html = window.getCharHTML || ((ch) => ch);
+    const html = (ch) => ICONS[ch] || ch;
     Array.from(text).forEach((ch, i) => {
       if (ch === ' ') { el.insertAdjacentHTML('beforeend', '<span class="roll-gap">&nbsp;</span>'); return; }
       const wrap = document.createElement('span');
@@ -99,13 +105,11 @@
   }
 
   // =====================================================================
-  // 1. INTRO: name rises, a thin red line fills as the page loads, then two panels wipe to the hero
+  // 1. INTRO: name rises, a thin red line fills as the page loads, then the dark curtain lifts to the hero
   // =====================================================================
   const introBg = $('intro-bg');
   const nameLayer = $('name-layer');
   const preloader = $('preloader-content');
-  const panelDark = $('t-panel-dark');
-  const panelRed = $('t-panel-red');
   const hero = $('hero');
 
   const nameChars = [];
@@ -134,8 +138,6 @@
 
   function finishIntro() {
     if (introBg) introBg.remove();
-    const tp = $('transition-panel');
-    if (tp) tp.remove();
     nameLayer.style.display = 'none';
     unlockScroll();
     setupPage();
@@ -150,7 +152,6 @@
     gsap.set(preloader, { opacity: 1 });
     gsap.set(nameChars, { yPercent: 115 });
     gsap.set(loadLine, { scaleX: 0 });
-    gsap.set([panelRed, panelDark], { yPercent: 100 });
 
     const intro = gsap.timeline({ delay: 0.15 });
     intro
@@ -163,14 +164,11 @@
       .to(loadLine, { scaleX: 1, duration: 0.45, ease: 'power2.out' })
       .to(nameChars, { yPercent: -115, duration: 0.6, ease: 'expo.in', stagger: 0.02 }, '+=0.05')
       .to(loadLine, { scaleX: 0, transformOrigin: 'right center', duration: 0.5, ease: 'power3.in' }, '<')
-      // red sheet rises over everything; behind it the dark sheet takes the intro's place, then both lift away
-      .to(panelRed, { yPercent: 0, duration: 0.55, ease: 'power3.inOut' }, '-=0.15')
-      .set(panelDark, { yPercent: 0 })
-      .set(introBg, { display: 'none' })
-      .set(hero, { opacity: 1 })
-      .to(panelRed, { yPercent: -100, duration: 0.6, ease: 'power3.inOut' }, '+=0.05')
-      .to(panelDark, { yPercent: -100, duration: 0.6, ease: 'power3.inOut' }, '-=0.45')
-      .add(() => heroChrome.play(), '-=0.35')
+      // one calm curtain: the dark intro lifts away while the hero settles in from a slight zoom
+      .set(hero, { opacity: 1, scale: 1.06, transformOrigin: '50% 40%' })
+      .to(introBg, { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '-=0.1')
+      .to(hero, { scale: 1, duration: 1.6, ease: 'expo.out', clearProps: 'transform' }, '<0.25')
+      .add(() => heroChrome.play(), '-=1.1')
       .add(finishIntro);
 
     // a tab opened in the background shouldn't sit on the intro when it's finally viewed

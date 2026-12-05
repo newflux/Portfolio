@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin, type Connect } from 'vite'
 
 // Match Vercel's cleanUrls locally: /contact -> contact/index.html (Vite only serves it as /contact/).
-const PAGES = ['info', 'contact', 'works', 'jesko_hero']
+const PAGES = ['info', 'contact', 'works']
 const cleanUrls = (): Plugin => {
   const rewrite: Connect.NextHandleFunction = (req, _res, next) => {
     const [path, query] = (req.url || '').split('?')
@@ -22,13 +22,14 @@ const cleanUrls = (): Plugin => {
 export default defineConfig({
   plugins: [react(), cleanUrls()],
   build: {
+    // the only chunk over 500 kB is three.js for the brain, which loads lazily after the page is up
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         info: resolve(import.meta.dirname, 'info/index.html'),
         contact: resolve(import.meta.dirname, 'contact/index.html'),
-        works: resolve(import.meta.dirname, 'works/index.html'),
-        jesko_hero: resolve(import.meta.dirname, 'jesko_hero/index.html')
+        works: resolve(import.meta.dirname, 'works/index.html')
       }
     }
   }

@@ -3,7 +3,6 @@ import EyeHero from './EyeHero';
 import PortalShader from './PortalShader';
 
 const scripts = [
-  'js/i18n.js',
   'js/vendor/gsap.min.js',
   'js/vendor/ScrollTrigger.min.js',
   'js/vendor/lenis.min.js',
@@ -33,9 +32,11 @@ function App() {
     
     loadSequential();
 
-    // three.js + model load in their own chunk so the hero paints first
+    // three.js + the brain model (~1 MB) wait until the page has loaded, so the hero and intro never compete with them
     const c = document.getElementById('reveal-canvas') as HTMLCanvasElement | null;
-    if (c) import('./brainFracture').then(m => m.mountBrain(c));
+    const loadBrain = () => { if (c) import('./brainFracture').then(m => m.mountBrain(c)); };
+    if (document.readyState === 'complete') loadBrain();
+    else addEventListener('load', loadBrain, { once: true });
   }, []);
 
   return (
@@ -52,10 +53,6 @@ function App() {
     </div>
   </div>
 
-  <div className="transition-panel" id="transition-panel">
-    <div className="t-panel-dark" id="t-panel-dark"></div>
-    <div className="t-panel-red" id="t-panel-red"></div>
-  </div>
 
   <div className="scroll-wrap" id="scroll-wrap">
     <section className="hero" id="hero">

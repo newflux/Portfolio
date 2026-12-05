@@ -47,10 +47,6 @@ body {
 #preloader-dot { font-family: var(--sans); font-style: normal; font-weight: 300; color: var(--red); }
 .intro-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--red); transform-origin: left center; }
 
-.transition-panel { position: fixed; inset: 0 0 auto; height: 100vh; height: 100dvh; z-index: 10002; pointer-events: none; }
-.t-panel-dark, .t-panel-red { position: absolute; inset: 0; transform: translateY(100%); will-change: transform; }
-.t-panel-dark { background: var(--bg); }
-.t-panel-red { background: var(--red); }
 
 /* ---------- hero shell (the portal itself lives in EyeHero.tsx) ---------- */
 .scroll-wrap { position: relative; height: 400vh; }
@@ -449,3 +445,4 @@ a.key-term { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+.roll-ico { width: 1em; height: 1em; vertical-align: -0.12em; }
