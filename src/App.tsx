@@ -46,8 +46,8 @@ function App() {
   <div className="name-layer" id="name-layer">
     <div className="preloader-content" id="preloader-content" style={{ opacity: 0, pointerEvents: 'none' }}>
       <div id="preloader-logo">S</div>
-      <span id="preloader-luke">antosh</span>
-      <span id="preloader-baffait"> V</span>
+      <span id="preloader-first">antosh</span>
+      <span id="preloader-last"> V</span>
       <span id="preloader-dot">.</span>
     </div>
   </div>
@@ -149,12 +149,12 @@ function App() {
       </svg>
       <div className="projects-inner">
         <div className="projects-list" id="projects-list">
-          <div className="proj-item" data-id="cogniwire" data-img="assets/images/projects/Cogniwire/1.png" data-date="09 2025">Cogniwire</div>
-          <div className="proj-item" data-id="envisys" data-img="assets/images/projects/Envisys/1.jpg" data-date="11 2026">Envisys</div>
+          <div className="proj-item" data-id="cogniwire" data-img="assets/images/projects/Cogniwire/h1.webp" data-date="09 2025">Cogniwire</div>
+          <div className="proj-item" data-id="envisys" data-img="assets/images/projects/Envisys/h1.webp" data-date="11 2026">Envisys</div>
           <div className="proj-item" data-id="madhwa" data-img="assets/images/projects/Madhwa/1.png" data-date="03 2026">Madhwa</div>
           <div className="proj-item" data-id="rehave" data-img="assets/images/projects/Rehave/1.png" data-date="06 2026">Rehave</div>
           <div className="proj-item" data-id="aura-exe" data-img="assets/images/projects/AuraExe/1.png" data-date="08 2026">Aura EXE</div>
-          <div className="proj-item" data-id="matha-app" data-img="assets/images/projects/MathaApp/1.png" data-date="09 2026">Matha App</div>
+          <div className="proj-item" data-id="matha-app" data-img="assets/images/projects/MathaApp/s1.webp" data-date="09 2026">Matha App</div>
           <div className="proj-item" data-id="kharosthi" data-img="assets/images/projects/Kharosthi/1.jpg" data-date="05 2024">Kharosthi</div>
           <div className="proj-item" data-id="yanam-robo" data-img="assets/images/projects/YanamRobo/1.jpg" data-date="07 2025">Yanam Robo</div>
         </div>
@@ -165,7 +165,7 @@ function App() {
   <section className="circle-gallery" id="circle-gallery">
     <div className="circle-gallery-pin" id="circle-gallery-pin">
       <img className="cg-img" src="assets/images/projects/Covers/1.jpeg" alt="Cogniwire" width="3000" height="2250" />
-      <img className="cg-img" src="assets/images/projects/Envisys/1.jpg" alt="Envisys" width="1200" height="630" />
+      <img className="cg-img" src="assets/images/projects/Envisys/h1.webp" alt="Envisys" width="2400" height="1350" />
       <img className="cg-img" src="assets/images/projects/Covers/2.jpeg" alt="Madhwa" width="4000" height="3000" />
       <img className="cg-img" src="assets/images/projects/Covers/3.jpeg" alt="Rehave" width="3000" height="2250" />
       <img className="cg-img" src="assets/images/projects/Covers/4.jpeg" alt="Aura EXE" width="7257" height="5443" />
@@ -319,7 +319,7 @@ function App() {
         </div>
         <div className="award-item" data-cursor-img="assets/images/projects/Covers/4.jpeg">
           <div className="award-org">National Hackathon</div>
-          <div className="award-site">SRMIT Delhi</div>
+          <div className="award-site">SRMIST Delhi</div>
           <div className="award-prize">Best Hardware Project</div>
           <div className="award-date">2026</div>
         </div>
@@ -411,8 +411,8 @@ function App() {
         </div>
       </div>
       <div className="footer-name">
-        <span className="footer-name-luke"><span className="first-letter">R</span>ewiring</span><span
-          className="footer-name-baffait-wrap"><span className="footer-name-baffait">Reality</span><span
+        <span className="footer-name-first"><span className="first-letter">R</span>ewiring</span><span
+          className="footer-name-last-wrap"><span className="footer-name-last">Reality</span><span
             className="footer-name-dot">.</span></span>
       </div>
     </div>
@@ -424,7 +424,7 @@ function App() {
         <span className="proj-date" id="proj-date">01 2025</span>
         <span className="proj-label">Preview</span>
       </div>
-      <img id="proj-cover" src="assets/images/projects/Cogniwire/1.png" alt="Selected project preview" width="1333" height="1000" />
+      <img id="proj-cover" src="assets/images/projects/Cogniwire/h1.webp" alt="Selected project preview" width="2400" height="1350" />
     </div>
   </div>
   <div className="proj-cursor" id="proj-cursor">See project</div>

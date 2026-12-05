@@ -102,7 +102,7 @@ body {
 }
 
 
-#preloader-luke {
+#preloader-first {
   opacity: 0;
   font-family: 'Inter Tight', sans-serif;
   font-size: clamp(2.2rem, 9vw, 9rem);
@@ -117,7 +117,7 @@ body {
 }
 
 
-#preloader-baffait {
+#preloader-last {
   opacity: 0;
   font-family: 'Samarkan', 'Tiro Devanagari Sanskrit', serif; font-style: italic;
   font-size: clamp(2.2rem, 9vw, 9rem);
@@ -130,8 +130,8 @@ body {
 }
 
 #preloader-logo .char,
-#preloader-baffait .char,
-#preloader-luke .char {
+#preloader-last .char,
+#preloader-first .char {
   overflow: visible;
 }
 
@@ -1618,7 +1618,8 @@ a.chr-hover {
 }
 
 .contact-dispo .other-accent {
-  font-family: 'Samarkan', 'Tiro Devanagari Sanskrit', serif; font-style: italic;
+  /* body-size text: Samarkan's top bar reads as a strikethrough this small, so use the Sanskrit italic */
+  font-family: 'Tiro Devanagari Sanskrit', serif; font-style: italic;
 }
 
 #contact-frame-2 {
@@ -1800,7 +1801,7 @@ a.chr-hover {
   white-space: nowrap;
 }
 
-.footer-name-luke {
+.footer-name-first {
   font-family: 'Inter Tight', sans-serif;
   font-size: 11vw;
   font-weight: 300;
@@ -1809,11 +1810,11 @@ a.chr-hover {
   color: #f0f0f0;
 }
 
-.footer-name-luke .first-letter {
+.footer-name-first .first-letter {
   letter-spacing: -0.02em;
 }
 
-.footer-name-baffait {
+.footer-name-last {
   font-family: 'Samarkan', 'Tiro Devanagari Sanskrit', serif; font-style: italic;
   font-size: 11vw;
   line-height: 0.8;
@@ -2174,10 +2175,6 @@ a.chr-hover {
 @media (max-width: 768px) {
   .awards {
     padding: 0 1.5rem 10vh;
-  }
-  .award-item {
-    transform: translateX(-50%) !important;
-    text-align: center;
   }
 
   #contact-dispo {

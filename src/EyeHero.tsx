@@ -99,7 +99,7 @@ export default function EyeHero() {
           text-shadow: 0 1px 3px rgba(0,0,0,0.7), 0 2px 16px rgba(0,0,0,0.5);
         }
         /* Phones: the figure is wide relative to the screen, so the word grows to stay readable around him. */
-        @media (max-width: 700px) { .sv-name-static { font-size: 30vw; } .sv-name-sub { left: 24px; bottom: auto; top: 7.5vh; } }
+        @media (max-width: 700px) { .sv-shade { height: 13% !important; } .sv-clouds-front { opacity: 0.35 !important; } .sv-name-static { font-size: 30vw; } .sv-name-sub { left: 24px; bottom: auto; top: 7.5vh; } }
         #eye-portal {
           will-change: transform, opacity;
           transform-origin: 50% 23%;
@@ -177,7 +177,7 @@ export default function EyeHero() {
         <p ref={subRef} className="sv-name-sub sv-fade" aria-hidden="true">Santosh V.<br />Co-Founder &amp; CEO, Cogniwire</p>
 
         {/* ── Layer 3b: the lower cloud bank, drawn over the name so it sits inside the clouds ── */}
-        <div style={{
+        <div className="sv-clouds-front" style={{
           position: 'absolute',
           inset: '-3%',
           zIndex: 3,
@@ -202,7 +202,7 @@ export default function EyeHero() {
         }} />
 
         {/* ── Layer 5: bottom shade so the white link bar reads over bright clouds ── */}
-        <div style={{
+        <div className="sv-shade" style={{
           position: 'absolute', left: 0, right: 0, bottom: 0, height: '30%', zIndex: 5,
           background: 'linear-gradient(to top, rgba(0,0,0,0.5), transparent)',
         }} />

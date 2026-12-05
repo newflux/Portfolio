@@ -15,11 +15,40 @@
       "Founder"
     ],
     "images": [
-      "/assets/images/projects/Cogniwire/1.png",
-      "/assets/images/projects/Cogniwire/2.png",
-      "/assets/images/projects/Cogniwire/3.png"
+      "/assets/images/projects/Cogniwire/h1.webp",
+      "/assets/images/projects/Cogniwire/h2.webp",
+      "/assets/images/projects/Cogniwire/h3.webp",
+      "/assets/images/projects/Cogniwire/h4.webp"
     ],
-    "link": "https://cogniwire.tech"
+    "link": "https://cogniwire.tech",
+    "stats": [
+      [
+        "12",
+        "people on the team"
+      ],
+      [
+        "2",
+        "hospitals validated our prototype"
+      ],
+      [
+        "2025",
+        "founded"
+      ]
+    ],
+    "story": [
+      [
+        "The idea",
+        "EEG is how you watch a brain work, and the good kit costs a fortune. We wanted psychologists and researchers to get real-time EEG without a lab budget."
+      ],
+      [
+        "What we built",
+        "Our own stack, end to end: the Rehave headset and its PCBs, signal processing and ML that turn raw signals into something readable, and the software clinicians use every day. I designed and built cogniwire.tech as well."
+      ],
+      [
+        "Where it's at",
+        "Validated at Spandana Hospital and Bangalore Neural Centre. Grand Champions at the Anveshana National Science Fair and winners of Startup Saga Belagavi."
+      ]
+    ]
   },
   {
     "id": "envisys",
@@ -33,10 +62,41 @@
       "Product Site"
     ],
     "images": [
-      "/assets/images/projects/Envisys/1.jpg",
-      "/assets/images/projects/Envisys/2.webp"
+      "/assets/images/projects/Envisys/h1.webp",
+      "/assets/images/projects/Envisys/h2.webp",
+      "/assets/images/projects/Envisys/h3.webp",
+      "/assets/images/projects/Envisys/h4.webp"
     ],
-    "link": "https://envisystech.com"
+    "link": "https://envisystech.com",
+    "client": "Envisys Technologies",
+    "stats": [
+      [
+        "3",
+        "industries: aerospace, automotive, defence"
+      ],
+      [
+        "4",
+        "sections: range, testing, rentals, after-sales"
+      ],
+      [
+        "Live",
+        "envisystech.com"
+      ]
+    ],
+    "story": [
+      [
+        "The brief",
+        "Envisys builds serious hardware: environmental test chambers for aerospace, automotive and defence. Their site had to look as engineered as the chambers."
+      ],
+      [
+        "What I built",
+        "A dark, cinematic product site: a hero chamber in a lit studio, an anatomy view that walks through the thermal system, payload and controls, and a fleet view of the whole chamber range. Plus testing services, rentals, after-sales and an AI assistant for enquiries."
+      ],
+      [
+        "Where it's at",
+        "Live at envisystech.com."
+      ]
+    ]
   },
   {
     "id": "madhwa",
@@ -54,7 +114,35 @@
       "/assets/images/projects/Madhwa/1.png",
       "/assets/images/projects/Madhwa/2.png"
     ],
-    "link": "https://madhwahrudayavaasa.co.in"
+    "link": "https://madhwahrudayavaasa.co.in",
+    "stats": [
+      [
+        "~15k",
+        "followers on the channel"
+      ],
+      [
+        "0",
+        "manual steps to publish an episode"
+      ],
+      [
+        "ASCII",
+        "custom art engine"
+      ]
+    ],
+    "story": [
+      [
+        "The brief",
+        "A podcast channel with a big, loyal audience needed a home on the web that keeps itself up to date."
+      ],
+      [
+        "What I built",
+        "Custom ASCII-art algorithms for the visual identity, and a Google API pipeline that picks up every new episode and deploys it automatically."
+      ],
+      [
+        "Where it's at",
+        "It runs on its own: a new episode is on the site the moment it's uploaded."
+      ]
+    ]
   },
   {
     "id": "rehave",
@@ -75,7 +163,35 @@
       "/assets/images/projects/Rehave/5.png",
       "/assets/images/projects/Rehave/6.png"
     ],
-    "link": null
+    "link": null,
+    "stats": [
+      [
+        "1",
+        "copyright held"
+      ],
+      [
+        "1",
+        "patent in process"
+      ],
+      [
+        "In-house",
+        "shell and boards, designed and built"
+      ]
+    ],
+    "story": [
+      [
+        "The idea",
+        "Measure cognitive load properly, then train it. Off-the-shelf headsets were either toys or lab gear, so we made our own."
+      ],
+      [
+        "What I built",
+        "I designed the headset in CAD, 3D-printed the shell, designed the custom PCBs that capture the brain signals cleanly, and assembled the whole thing."
+      ],
+      [
+        "Where it's at",
+        "Cogniwire's flagship and the headset at the heart of what we do. Copyrighted, with the patent on the way."
+      ]
+    ]
   },
   {
     "id": "aura-exe",
@@ -95,7 +211,35 @@
       "/assets/images/projects/AuraExe/3.png",
       "/assets/images/projects/AuraExe/4.png"
     ],
-    "link": null
+    "link": null,
+    "stats": [
+      [
+        "3",
+        "rebuilds: Vue → Electron → C++"
+      ],
+      [
+        "Real-time",
+        "EEG decoding"
+      ],
+      [
+        "PDF",
+        "analytical reports"
+      ]
+    ],
+    "story": [
+      [
+        "The idea",
+        "Raw EEG is noise until something makes sense of it. Aura is the software that does."
+      ],
+      [
+        "What I built",
+        "Three versions until it felt right: a Vue web app, a React/Electron hybrid, then a fast standalone C++ app with DSP and ML doing the decoding."
+      ],
+      [
+        "Where it's at",
+        "The C++ version decodes signals live, writes analytical PDF reports, and ships with Supabase auth and 3D visualisers."
+      ]
+    ]
   },
   {
     "id": "matha-app",
@@ -109,11 +253,41 @@
       "Payments"
     ],
     "images": [
-      "/assets/images/projects/MathaApp/1.png",
-      "/assets/images/projects/MathaApp/2.png",
-      "/assets/images/projects/MathaApp/3.png"
+      "/assets/images/projects/MathaApp/s1.webp",
+      "/assets/images/projects/MathaApp/s2.webp",
+      "/assets/images/projects/MathaApp/s3.webp",
+      "/assets/images/projects/MathaApp/s4.webp"
     ],
-    "link": "https://play.google.com/store/apps/details?id=com.muttmobile&hl=en"
+    "link": "https://play.google.com/store/apps/details?id=com.muttmobile&hl=en",
+    "client": "Sriman Madhavateertha Matha",
+    "stats": [
+      [
+        "100+",
+        "downloads on Google Play"
+      ],
+      [
+        "EN · ಕನ್ನಡ",
+        "bilingual"
+      ],
+      [
+        "Live",
+        "on Google Play"
+      ]
+    ],
+    "story": [
+      [
+        "The brief",
+        "The matha wanted devotees to reach it from their phones: sevas, bookings, news and the daily panchanga, all in one place."
+      ],
+      [
+        "What I built",
+        "The whole React Native frontend: seva bookings with secure payments and receipts, latest news and discourses, the matha's heritage and pratima gallery, a full panchanga calendar, and real-time analytics behind it."
+      ],
+      [
+        "Where it's at",
+        "Live on Google Play with 100+ downloads, in English and Kannada."
+      ]
+    ]
   },
   {
     "id": "kharosthi",
@@ -129,7 +303,31 @@
     "images": [
       "/assets/images/projects/Kharosthi/1.jpg"
     ],
-    "link": null
+    "link": null,
+    "stats": [
+      [
+        "Ancient",
+        "script, 3rd century BCE onwards"
+      ],
+      [
+        "NLTK",
+        "+ classification models"
+      ],
+      [
+        "→ English",
+        "translation"
+      ]
+    ],
+    "story": [
+      [
+        "The idea",
+        "Could a model learn to read a script that's been out of everyday use for well over a thousand years?"
+      ],
+      [
+        "What I built",
+        "An ML framework on NLTK and classification models that parses Kharosthi's patterns and translates them into English."
+      ]
+    ]
   },
   {
     "id": "yanam-robo",
@@ -145,7 +343,35 @@
     "images": [
       "/assets/images/projects/YanamRobo/1.jpg"
     ],
-    "link": "https://www.youtube.com/watch?v=HwEFCBI_ZVM"
+    "link": "https://www.youtube.com/watch?v=HwEFCBI_ZVM",
+    "stats": [
+      [
+        "ಕನ್ನಡ",
+        "voice commands"
+      ],
+      [
+        "SLAM",
+        "navigation"
+      ],
+      [
+        "Pi + MCUs",
+        "custom hardware"
+      ]
+    ],
+    "story": [
+      [
+        "The idea",
+        "Most voice-controlled robots only understand English. Yanam takes orders in Kannada."
+      ],
+      [
+        "What I built",
+        "SLAM-based navigation on custom embedded hardware (Raspberry Pi and MCUs), trained on a large local Kannada voice dataset."
+      ],
+      [
+        "Where it's at",
+        "Finds its own way around and responds on its own. The demo is on YouTube."
+      ]
+    ]
   }
 ];
 
@@ -225,12 +451,15 @@
       '<h2 class="c-title" id="w-case-title">' + esc(p.title) + '</h2>' +
       '<p class="c-role">' + esc(p.role) + '</p>' +
       '<div class="c-meta">' +
+        (p.client ? '<div><span>Client</span>' + esc(p.client) + '</div>' : '') +
         '<div><span>Year</span>' + esc(p.year) + '</div>' +
         '<div><span>Focus</span>' + p.tags.map(esc).join(', ') + '</div>' +
         (p.link ? '<div><span>Live</span><a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.link.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' &#8599;</a></div>' : '') +
       '</div>' +
       '<p class="c-desc">' + esc(p.desc) + '</p>' +
-      '<div class="c-gallery">' + p.images.map(function (src) { return '<figure><img src="' + esc(src) + '" alt="' + esc(p.title) + ' screenshot" loading="lazy"></figure>'; }).join('') + '</div>' +
+      (p.stats ? '<div class="c-stats">' + p.stats.map(function (st) { return '<div><strong>' + esc(st[0]) + '</strong><span>' + esc(st[1]) + '</span></div>'; }).join('') + '</div>' : '') +
+      (p.story ? '<div class="c-story">' + p.story.map(function (st) { return '<div><h3>' + esc(st[0]) + '</h3><p>' + esc(st[1]) + '</p></div>'; }).join('') + '</div>' : '') +
+      '<div class="c-gallery' + (p.id === 'matha-app' ? ' c-gallery--phones' : '') + '">' + p.images.map(function (src) { return '<figure><img src="' + esc(src) + '" alt="' + esc(p.title) + ' screenshot" loading="lazy"></figure>'; }).join('') + '</div>' +
       '<button class="c-next" data-i="' + ((i + 1) % PROJECTS.length) + '"><span>Next project</span><strong>' + esc(next.title) + '</strong></button>';
     caseEl.hidden = false;
     caseEl.scrollTop = 0;

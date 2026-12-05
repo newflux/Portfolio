@@ -64,8 +64,8 @@ gsap.registerPlugin(ScrollTrigger);
 const introBg = document.getElementById('intro-bg');
 const pContent = document.getElementById('preloader-content');
 const pLogo = document.getElementById('preloader-logo');
-const pLuke = document.getElementById('preloader-luke');
-const pBaffait = document.getElementById('preloader-baffait');
+const pFirst = document.getElementById('preloader-first');
+const pLast = document.getElementById('preloader-last');
 const pDot = document.getElementById('preloader-dot');
 const tPanelRed = document.getElementById('t-panel-red');
 const tPanelDark = document.getElementById('t-panel-dark');
@@ -91,45 +91,45 @@ function splitIntoChars(el) {
 }
 
 const logoChar = splitIntoChars(pLogo);
-const lukeChars = splitIntoChars(pLuke);
-const baffaitChars = splitIntoChars(pBaffait);
-const allChars = [...lukeChars, ...baffaitChars];
-const allRevealEls = [...logoChar, ...lukeChars, ...baffaitChars];
+const firstChars = splitIntoChars(pFirst);
+const lastChars = splitIntoChars(pLast);
+const allChars = [...firstChars, ...lastChars];
+const allRevealEls = [...logoChar, ...firstChars, ...lastChars];
 
 
 function getCharGap() {
-  return parseFloat(getComputedStyle(pBaffait).fontSize) * 0.55;
+  return parseFloat(getComputedStyle(pLast).fontSize) * 0.55;
 }
 
 function layoutNames() {
-  const fs = parseFloat(getComputedStyle(pBaffait).fontSize);
+  const fs = parseFloat(getComputedStyle(pLast).fontSize);
   if (!fs) return;
   const baselineOffset = -0.06; 
 
-  const lukeLeft = pLuke.offsetLeft;
-  const lukeWidth = pLuke.offsetWidth;
+  const firstLeft = pFirst.offsetLeft;
+  const firstWidth = pFirst.offsetWidth;
   const gapPx = fs * 0.55;
 
-  const baffaitLeftPx = lukeLeft + lukeWidth + gapPx;
-  pBaffait.style.left = (baffaitLeftPx / fs) + 'em';
-  pBaffait.style.top = baselineOffset + 'em';
+  const lastLeftPx = firstLeft + firstWidth + gapPx;
+  pLast.style.left = (lastLeftPx / fs) + 'em';
+  pLast.style.top = baselineOffset + 'em';
 
-  const dotLeftPx = baffaitLeftPx + pBaffait.offsetWidth;
+  const dotLeftPx = lastLeftPx + pLast.offsetWidth;
   pDot.style.left = (dotLeftPx / fs) + 'em';
   pDot.style.top = baselineOffset + 'em';
 }
 layoutNames();
 
 gsap.set(pLogo, { opacity: 1 });
-gsap.set(pLuke, { opacity: 1 });
-gsap.set(pBaffait, { opacity: 1 });
+gsap.set(pFirst, { opacity: 1 });
+gsap.set(pLast, { opacity: 1 });
 gsap.set(allRevealEls, { yPercent: 110 });
 gsap.set(pDot, { opacity: 0 });
 
 gsap.set([pContent, tPanelRed, tPanelDark], { willChange: 'transform' });
 
 function getTotalWidth() {
-  return pLogo.offsetWidth + pLuke.offsetWidth + getCharGap() + pBaffait.offsetWidth + pDot.offsetWidth;
+  return pLogo.offsetWidth + pFirst.offsetWidth + getCharGap() + pLast.offsetWidth + pDot.offsetWidth;
 }
 
 let keepIntroNameAnchored = false;
@@ -193,7 +193,7 @@ master
   .add(() => {
     layoutNames();
     gsap.set(pContent, { x: -(getTotalWidth() / 2 - pLogo.offsetWidth / 2) });
-    gsap.set(pLuke, { x: 0 });
+    gsap.set(pFirst, { x: 0 });
   })
   .to(allRevealEls, {
     yPercent: 0,
@@ -251,7 +251,7 @@ master
       
       gsap.set(nameLayer, { mixBlendMode: 'difference' });
       const vwSize = (newFontSize / viewportSize.width) * 100;
-      [pLogo, pLuke, pBaffait, pDot].forEach(el => {
+      [pLogo, pFirst, pLast, pDot].forEach(el => {
         el.style.fontSize = `${vwSize}vw`;
       });
       void pContent.offsetWidth;
@@ -421,7 +421,7 @@ async function setupScrollReveal() {
   }
 
   
-  [pContent, pLogo, pLuke, pBaffait, pDot].forEach(el => gsap.killTweensOf(el));
+  [pContent, pLogo, pFirst, pLast, pDot].forEach(el => gsap.killTweensOf(el));
 
   const revealWrap = document.getElementById('reveal-image-wrap');
   const revealSeq = document.querySelectorAll('.reveal-seq');
@@ -459,8 +459,8 @@ async function setupScrollReveal() {
   const exitRight = mobile ? '35vw' : '55vw';
   // Just fade the preloader text out cleanly at the start so it doesn't stay on the sides
   scrollTl.fromTo(pLogo, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
-  scrollTl.fromTo(pLuke, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
-  scrollTl.fromTo(pBaffait, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
+  scrollTl.fromTo(pFirst, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
+  scrollTl.fromTo(pLast, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
   scrollTl.fromTo(pDot, { opacity: 1 }, { opacity: 0, duration: 0.15, ease: 'none' }, 0);
 
   scrollTl.set(nameLayer, { autoAlpha: 0 }, 0.98);
@@ -1605,23 +1605,23 @@ function setupProjectsSection() {
         }
         return inners;
       }
-      var lukeEl = document.querySelector('.footer-name-luke');
-      var baffaitEl = document.querySelector('.footer-name-baffait');
+      var firstEl = document.querySelector('.footer-name-first');
+      var lastEl = document.querySelector('.footer-name-last');
       var dotEl = document.querySelector('.footer-name-dot');
-      if (!lukeEl || !baffaitEl) return;
+      if (!firstEl || !lastEl) return;
 
-      var lukeChars = rebuildChars(lukeEl, true);
-      var baffaitChars = rebuildChars(baffaitEl, false);
+      var firstChars = rebuildChars(firstEl, true);
+      var lastChars = rebuildChars(lastEl, false);
       var dotChars = dotEl ? rebuildChars(dotEl, false) : [];
 
       
       var ordered = [];
-      var lukeRev = lukeChars.slice().reverse();
-      var rightSide = baffaitChars.concat(dotChars);
-      var maxLen = Math.max(lukeRev.length, rightSide.length);
+      var firstRev = firstChars.slice().reverse();
+      var rightSide = lastChars.concat(dotChars);
+      var maxLen = Math.max(firstRev.length, rightSide.length);
       for (var i = 0; i < maxLen; i++) {
         if (rightSide[i]) ordered.push(rightSide[i]);
-        if (lukeRev[i]) ordered.push(lukeRev[i]);
+        if (firstRev[i]) ordered.push(firstRev[i]);
       }
 
       gsap.set(ordered, { yPercent: 110 });
@@ -1719,7 +1719,7 @@ function setupProjectsSection() {
       desc: "My company. I co-founded Cogniwire LLP to make real-time EEG affordable for psychologists and researchers, and now we're a 12-person team doing all of it: headset hardware, signal processing and the software clinicians actually use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I designed and built cogniwire.tech myself too, because I couldn't help it.",
       category: 'Co-Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
       link: 'https://cogniwire.tech',
-      images: ['assets/images/projects/Cogniwire/1.png', 'assets/images/projects/Cogniwire/2.png', 'assets/images/projects/Cogniwire/3.png']
+      images: ['assets/images/projects/Cogniwire/h1.webp', 'assets/images/projects/Cogniwire/h2.webp', 'assets/images/projects/Cogniwire/h3.webp', 'assets/images/projects/Cogniwire/h4.webp']
     },
     'madhwa': {
       desc: "A web platform for a podcast channel with ~15k followers. I wrote custom ASCII-art algorithms for the look and wired up a Google API pipeline, so a new episode is live on the site the moment it's uploaded. Nobody touches it; it just runs.",
@@ -1741,7 +1741,7 @@ function setupProjectsSection() {
       desc: "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. I built the whole React Native frontend: payments, bookings, receipts and real-time analytics.",
       category: 'Mobile Application', year: '2026', tags: ['React Native', 'Mobile Dev', 'Payments'],
       link: 'https://play.google.com/store/apps/details?id=com.muttmobile&hl=en',
-      images: ['assets/images/projects/MathaApp/1.png', 'assets/images/projects/MathaApp/2.png', 'assets/images/projects/MathaApp/3.png']
+      images: ['assets/images/projects/MathaApp/s1.webp', 'assets/images/projects/MathaApp/s2.webp', 'assets/images/projects/MathaApp/s3.webp', 'assets/images/projects/MathaApp/s4.webp']
     },
     'kharosthi': {
       desc: "An ancient script, a pile of ML and a lot of curiosity: a framework that reads Kharosthi and translates it into English, built on NLTK and classification models.",
@@ -1758,7 +1758,7 @@ function setupProjectsSection() {
       desc: "Envisys Technologies builds environmental test chambers in Bengaluru for aerospace, automotive and defence. I designed and built their website: the full chamber range, testing services, rentals and after-sales, fast and no fuss.",
       category: 'Company Website', year: '2026', tags: ['Web Design', 'Frontend', 'Product Site'],
       link: 'https://envisystech.com',
-      images: ['assets/images/projects/Envisys/1.jpg', 'assets/images/projects/Envisys/2.webp']
+      images: ['assets/images/projects/Envisys/h1.webp', 'assets/images/projects/Envisys/h2.webp', 'assets/images/projects/Envisys/h3.webp', 'assets/images/projects/Envisys/h4.webp']
     }
   };
 
