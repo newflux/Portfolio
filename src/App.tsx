@@ -93,7 +93,7 @@ function App() {
       <span className="reveal-corner br"></span>
     </div>
     <div className="reveal-overlay" id="reveal-overlay"></div>
-    <p className="reveal-phrase" id="reveal-phrase">Basically, I make websites.</p>
+    <p className="reveal-phrase" id="reveal-phrase">Engineering the bridge between mind and machine.</p>
   </div>
 
   <section className="section-after" id="section-after">
