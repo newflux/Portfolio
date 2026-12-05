@@ -72,10 +72,9 @@ export default function EyeHero() {
           100% { transform: scale(1)    translate(0, 0); }
         }
         .sv-name-static {
-          font-family: 'Poppins', sans-serif;
-          font-size: clamp(4rem, 16vw, 17rem);
-          font-weight: 800;
-          letter-spacing: 0.1em;
+          font-family: 'Tiro Devanagari Sanskrit', serif;
+          font-size: clamp(3.5rem, 12vw, 12rem);
+          font-weight: normal;
           color: #f4efe6;
           text-shadow: 0 6px 30px rgba(0,0,0,0.35);
           margin: 0;
@@ -85,15 +84,13 @@ export default function EyeHero() {
           position: absolute; left: 0; right: 0; bottom: 13vh; z-index: 5;
           text-align: center;
           margin: 0;
-          font-family: 'Sarpanch', sans-serif; font-weight: 700;
-          letter-spacing: 0.12em; text-transform: uppercase;
-          font-size: clamp(0.75rem, 1.1vw, 1.05rem);
+          font-family: 'Tiro Devanagari Sanskrit', serif; font-style: italic;
+          font-size: clamp(1rem, 1.6vw, 1.6rem);
           color: #fff;
           text-shadow: 0 1px 3px rgba(0,0,0,0.7), 0 2px 16px rgba(0,0,0,0.5);
         }
-        .sv-name-wrap { z-index: 2; }
-        /* On narrow screens the figure covers most of the word, so the name moves in front. */
-        @media (max-width: 700px) { .sv-name-wrap { z-index: 5; } }
+        /* Phones: the figure is wide relative to the screen, so the word grows to stay readable around him. */
+        @media (max-width: 700px) { .sv-name-static { font-size: 24vw; } }
         #eye-portal {
           will-change: transform, opacity;
           transform-origin: 50% 23%;
@@ -148,9 +145,9 @@ export default function EyeHero() {
         {/* ── Layer 3: name, behind the man; anchored above the link bar so they never overlap ── */}
         <div
           ref={nameRef}
-          className="sv-name-wrap"
           style={{
             position: 'absolute',
+            zIndex: 2,
             bottom: '16vh',
             width: '100%',
             textAlign: 'center',
@@ -160,21 +157,16 @@ export default function EyeHero() {
         </div>
         <p ref={subRef} className="sv-name-sub" aria-hidden="true">Santosh V. — Founder &amp; CEO, Cogniwire</p>
 
-        {/* ── Layer 4: The Man (Clean Cutout) ──
-            This puts the man IN FRONT of the text, but since it's a transparent PNG of just the man,
-            there is no weird square and the background clouds are untouched. */}
+        {/* ── Layer 4: the man only (segmented cutout), drawn over the name so he occludes it exactly ── */}
         <div style={{
           position: 'absolute',
           inset: '-3%',
           zIndex: 4,
-          backgroundImage: 'url(/assets/images/portal_man_alpha.png)',
+          backgroundImage: 'url(/assets/images/portal_man_cutout.webp)',
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
           animation: 'cloudDrift 16s ease-in-out infinite',
-          // Tight to the figure: a wider band dragged cloud texture across the name.
-          WebkitMaskImage: 'linear-gradient(to right, transparent 43%, black 45.5%, black 54.5%, transparent 57%)',
-          maskImage: 'linear-gradient(to right, transparent 43%, black 45.5%, black 54.5%, transparent 57%)',
         }} />
 
         {/* ── Layer 5: bottom shade so the white link bar reads over bright clouds ── */}
