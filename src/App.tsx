@@ -59,7 +59,7 @@ function App() {
 
   <div className="scroll-wrap" id="scroll-wrap">
     <section className="hero" id="hero">
-      <h1 className="sr-only" >Santosh V., Co-Founder & CEO of Cogniwire, building Brain-Computer Interfaces (BCI), embedded systems and highly interactive web experiences in Bangalore, India.</h1>
+      <h1 className="sr-only" >Santosh V., Co-Founder & CEO of Cogniwire. I build brain-computer interfaces (BCI), the hardware under them and the web around them, from Bangalore, India.</h1>
       <div className="hero-canvas" id="hero-canvas"><PortalShader /></div>
       <EyeHero />
       <div className="hero-content">
@@ -97,7 +97,7 @@ function App() {
       <span className="reveal-corner br"></span>
     </div>
     <div className="reveal-overlay" id="reveal-overlay"></div>
-    <p className="reveal-phrase" id="reveal-phrase">Engineering the bridge between mind and machine.</p>
+    <p className="reveal-phrase" id="reveal-phrase">Mind, meet machine.</p>
   </div>
 
   <section className="section-after" id="section-after">
@@ -126,12 +126,12 @@ function App() {
         <div className="about-text-content" id="about-text-content">
           <div className="about-label">ABOUT</div>
           <h2 className="about-headline">
-            my name is <span className="name-highlight">Santosh V.</span><br/>
-            builder of products that <span className="key-term">disrupt reality.</span>
+            hey, i'm <span className="name-highlight">Santosh V.</span><br/>
+            i build what i <span className="key-term">want to exist.</span>
           </h2>
 
           <p className="about-body">
-            i'm the founder &amp; ceo of <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a>, a neurotech company building Brain-Computer Interfaces (BCI) from bangalore. i turn <span className="key-term">complex technical primitives</span> into functional, memorable products, from custom neurotech hardware and signal processing to embedded systems, ML and high-performance web experiences. our EEG prototype has been validated at <span className="key-term">Spandana Hospital</span> and <span className="key-term">Bangalore Neural Centre</span>, and i lead a 12-person team of engineers, designers and researchers.
+            i co-founded <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a> to make real-time EEG affordable. today it's a 12-person team in bangalore building brain-computer interfaces, and our prototype has already been through <span className="key-term">Spandana Hospital</span> and <span className="key-term">Bangalore Neural Centre</span>. i still get my hands into everything: PCBs, signal processing, ML, embedded and the web, because honestly that's the fun part.
           </p>
           
           <div style={{ marginTop: '3rem' }}>
@@ -172,7 +172,7 @@ function App() {
       <img className="cg-img" src="assets/images/projects/Covers/5.jpeg" alt="Matha App" width="2667" height="2000" />
       <img className="cg-img" src="assets/images/projects/Covers/6.jpeg" alt="Kharosthi" width="2667" height="2000" />
       <img className="cg-img" src="assets/images/projects/Covers/7.jpeg" alt="Yanam Robo" width="2667" height="2000" />
-      <p className="cg-phrase" id="cg-phrase">Each project is a chance to <span className="other-accent">learn</span>, <span className="other-accent">experiment</span> and push my limits.</p>
+      <p className="cg-phrase" id="cg-phrase">Every one of these started as a <span className="other-accent">what if</span>.</p>
     </div>
   </section>
 
@@ -297,7 +297,7 @@ function App() {
 
   <section className="awards" id="awards">
     <div className="awards-inner">
-      <div className="skills-subtitle awards-title">Awards & Misc</div>
+      <div className="skills-subtitle awards-title">Wins along the way</div>
       <div className="awards-list" id="awards-list">
         <div className="award-item" data-cursor-img="assets/images/projects/Covers/1.jpeg">
           <div className="award-org">Anveshana</div>
@@ -342,7 +342,7 @@ function App() {
       <div className="contact-title" id="contact-title">Contact</div>
 
       <div className="contact-dispo" id="contact-dispo">
-        <p>Currently building <span className="other-accent">Brain-Computer Interfaces</span> and exploring embedded hardware. Always eager to push the boundaries of reality through code and design.</p>
+        <p>Right now: building <span className="other-accent">brain-computer interfaces</span> at Cogniwire, breaking embedded boards for fun, and making sites like this one when the mood hits.</p>
       </div>
 
       <div className="contact-frame" id="contact-frame">
@@ -356,7 +356,7 @@ function App() {
 
       <div className="contact-dispo" id="contact-dispo-2">
         <p >
-          I\'m available for<span className="other-accent"> freelance missions worldwide</span>, on<span className="other-accent"> your ambitious projects</span> and international collaborations.</p>
+          Not looking for work, just good people. Building something<span className="other-accent"> weird and ambitious</span>, or want to<span className="other-accent"> back what we do</span>? Say hi.</p>
       </div>
 
       <div className="contact-frame" id="contact-frame-2">

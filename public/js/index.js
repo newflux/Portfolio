@@ -1716,46 +1716,46 @@ function setupProjectsSection() {
 
   const PROJECTS = {
     'cogniwire': {
-      desc: "My company, Cogniwire LLP. As Co-Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
+      desc: "My company. I co-founded Cogniwire LLP to make real-time EEG affordable for psychologists and researchers, and now we're a 12-person team doing all of it: headset hardware, signal processing and the software clinicians actually use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I designed and built cogniwire.tech myself too, because I couldn't help it.",
       category: 'Co-Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
       link: 'https://cogniwire.tech',
       images: ['assets/images/projects/Cogniwire/1.png', 'assets/images/projects/Cogniwire/2.png', 'assets/images/projects/Cogniwire/3.png']
     },
     'madhwa': {
-      desc: "A high-traffic web platform built for a podcast channel (~15k followers). Integrated custom ASCII art algorithms and automated Google API DevOps pipelines to dynamically fetch and deploy new podcast catalogues instantly upon upload.",
+      desc: "A web platform for a podcast channel with ~15k followers. I wrote custom ASCII-art algorithms for the look and wired up a Google API pipeline, so a new episode is live on the site the moment it's uploaded. Nobody touches it; it just runs.",
       category: 'Web Platform', year: '2026', tags: ['API Integration', 'DevOps', 'ASCII Art'],
       link: 'https://madhwahrudayavaasa.co.in',
       images: ['assets/images/projects/Madhwa/1.png', 'assets/images/projects/Madhwa/2.png']
     },
     'rehave': {
-      desc: "Cogniwire's flagship: a custom EEG headset that assesses and trains cognitive load. My most ambitious hardware-software crossover. I designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.",
+      desc: "Cogniwire's flagship, and my favourite thing I've ever built: an EEG headset that measures and trains cognitive load. I designed and 3D-printed the shell, made the custom PCBs that pick up the brain signals, and put the whole thing together. It holds 1 copyright, with a patent on the way.",
       category: 'Neurotech Hardware', year: '2026', tags: ['PCB Design', 'CAD', 'Hardware'],
       images: ['assets/images/projects/Rehave/1.png', 'assets/images/projects/Rehave/2.png', 'assets/images/projects/Rehave/3.png', 'assets/images/projects/Rehave/4.png', 'assets/images/projects/Rehave/5.png', 'assets/images/projects/Rehave/6.png']
     },
     'aura-exe': {
-      desc: "A 3-iteration neuro-analysis ecosystem. Evolved from a Vue web app, to a React/Electron hybrid, into a blazing-fast C++ standalone application. Leveraged DSP and ML algorithms to decode raw brain signals in real-time and generate analytical PDF reports, backed by Supabase auth and 3D visualizers.",
+      desc: "Neuro-analysis software I rebuilt three times until it felt right: a Vue web app, then React/Electron, then a fast standalone C++ app. It decodes raw brain signals in real time with DSP and ML and writes analytical PDF reports, with Supabase auth and 3D visualisers.",
       category: 'Standalone Application', year: '2026', tags: ['C++', 'Electron', 'Machine Learning', 'Supabase'],
       images: ['assets/images/projects/AuraExe/1.png', 'assets/images/projects/AuraExe/2.png', 'assets/images/projects/AuraExe/3.png', 'assets/images/projects/AuraExe/4.png']
     },
     'matha-app': {
-      desc: "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. Built in React Native, I architected the full frontend: secure payments, seamless bookings, receipt generation and real-time analytics.",
+      desc: "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. I built the whole React Native frontend: payments, bookings, receipts and real-time analytics.",
       category: 'Mobile Application', year: '2026', tags: ['React Native', 'Mobile Dev', 'Payments'],
       link: 'https://play.google.com/store/apps/details?id=com.muttmobile&hl=en',
       images: ['assets/images/projects/MathaApp/1.png', 'assets/images/projects/MathaApp/2.png', 'assets/images/projects/MathaApp/3.png']
     },
     'kharosthi': {
-      desc: "A bespoke machine learning framework built to decrypt and translate the ancient Kharosthi script into English. Leveraged NLTK and advanced ML classification models to parse unknown linguistic patterns.",
+      desc: "An ancient script, a pile of ML and a lot of curiosity: a framework that reads Kharosthi and translates it into English, built on NLTK and classification models.",
       category: 'Machine Learning Framework', year: '2024', tags: ['Python', 'NLTK', 'AI/ML'],
       images: ['assets/images/projects/Kharosthi/1.jpg']
     },
     'yanam-robo': {
-      desc: "An autonomous vehicular robot trained entirely on native Kannada voice commands. Engineered using SLAM algorithms and custom embedded hardware (Raspberry Pi/MCUs). Trained against a massive localized dataset to navigate and respond dynamically.",
+      desc: "A self-driving robot that takes orders in Kannada. It runs SLAM on custom embedded hardware (Raspberry Pi and MCUs) and was trained on a big local Kannada voice dataset, so it finds its own way around and talks back.",
       category: 'Autonomous Robotics', year: '2025', tags: ['SLAM', 'Embedded Systems', 'Computer Vision'],
       link: 'https://www.youtube.com/watch?v=HwEFCBI_ZVM',
       images: ['assets/images/projects/YanamRobo/1.jpg']
     },
     'envisys': {
-      desc: "Designed and developed the company website for Envisys Technologies, a Bengaluru manufacturer of environmental test chambers for aerospace, automotive and defense. A fast product site covering their full chamber range, testing services, rentals and after-sales support.",
+      desc: "Envisys Technologies builds environmental test chambers in Bengaluru for aerospace, automotive and defence. I designed and built their website: the full chamber range, testing services, rentals and after-sales, fast and no fuss.",
       category: 'Company Website', year: '2026', tags: ['Web Design', 'Frontend', 'Product Site'],
       link: 'https://envisystech.com',
       images: ['assets/images/projects/Envisys/1.jpg', 'assets/images/projects/Envisys/2.webp']
