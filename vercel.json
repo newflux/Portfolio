@@ -1,4 +1,17 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "santosh-v-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://santoshv.cogniwire.tech/:path*",
+      "permanent": true
+    }
+  ]
 }
