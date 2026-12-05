@@ -181,7 +181,7 @@ function App() {
       <div className="skills-left">
         <div className="skills-subtitle" >Skills</div>
         <div className="skills-text" >
-          Co-founder and Computer Science graduate, building Brain-Computer Interfaces, embedded hardware and the company around them.
+          I build what I want to exist: brain-computer interfaces, the hardware under them and the company around them. The rest I do for fun.
         </div>
         <div className="skills-separator"></div>
         <div><a className="skills-contact chr-hover" data-chr="Contact me🞣" href="contact/"
@@ -192,15 +192,15 @@ function App() {
       </div>
       <div className="skills-right" id="skills-right">
         <div className="skill-group open" data-group="business">
-          <div className="skill-header"><span className="skill-header-title">Business & Leadership</span><span className="skill-header-icon"></span></div>
+          <div className="skill-header"><span className="skill-header-title">Building Companies</span><span className="skill-header-icon"></span></div>
           <div className="skill-body">
             <ul className="skill-body-inner">
-              <li>Team Leadership</li>
-              <li>Product Strategy</li>
-              <li>Pitching & Public Speaking</li>
-              <li>Clinical Partnerships</li>
-              <li>Client Delivery</li>
-              <li>Hiring & Operations</li>
+              <li>Idea → prototype → product</li>
+              <li>Growing a 12-person team</li>
+              <li>Pitching rooms (and winning them)</li>
+              <li>Getting hospitals on board</li>
+              <li>Product calls & roadmaps</li>
+              <li>Shipping for clients</li>
             </ul>
           </div>
         </div>
