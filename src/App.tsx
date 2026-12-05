@@ -131,7 +131,7 @@ function App() {
           </h2>
 
           <p className="about-body">
-            i co-founded <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a> to make real-time EEG affordable. today it's a 12-person team in bangalore building brain-computer interfaces, and our prototype has already been through <span className="key-term">Spandana Hospital</span> and <span className="key-term">Bangalore Neural Centre</span>. i still get my hands into everything: PCBs, signal processing, ML, embedded and the web, because honestly that's the fun part.
+            i co-founded <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a> to make real-time EEG affordable. today it's a 12-person team in bangalore building brain-computer interfaces, and our prototype has already been through <span className="key-term">Spandana Hospital</span> and <span className="key-term">Bangalore Neural Centre</span>. i still get my hands into everything: PCBs, signal processing, ML, embedded and the web, because honestly that's the fun part. and when someone i believe in starts something, i jump in and help build it: the tech, the product, the business, whatever it takes.
           </p>
           
           <div style={{ marginTop: '3rem' }}>
@@ -181,7 +181,7 @@ function App() {
       <div className="skills-left">
         <div className="skills-subtitle" >Skills</div>
         <div className="skills-text" >
-          I build what I want to exist: brain-computer interfaces, the hardware under them and the company around them. The rest I do for fun.
+          I build what I want to exist: brain-computer interfaces, the hardware under them and the company around them. And I help other founders do the same.
         </div>
         <div className="skills-separator"></div>
         <div><a className="skills-contact chr-hover" data-chr="Contact me🞣" href="contact/"
@@ -200,7 +200,7 @@ function App() {
               <li>Pitching rooms (and winning them)</li>
               <li>Getting hospitals on board</li>
               <li>Product calls & roadmaps</li>
-              <li>Shipping for clients</li>
+              <li>Helping founders go 0 → 1</li>
             </ul>
           </div>
         </div>
@@ -356,7 +356,7 @@ function App() {
 
       <div className="contact-dispo" id="contact-dispo-2">
         <p >
-          Not looking for work, just good people. Building something<span className="other-accent"> weird and ambitious</span>, or want to<span className="other-accent"> back what we do</span>? Say hi.</p>
+          I also help other founders build: the<span className="other-accent"> tech, the product and the business</span>, everything it takes to go from zero to one. Building something<span className="other-accent"> weird and ambitious</span>? Say hi.</p>
       </div>
 
       <div className="contact-frame" id="contact-frame-2">
