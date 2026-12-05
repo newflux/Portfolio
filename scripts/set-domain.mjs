@@ -26,7 +26,7 @@ for (const f of FILES) {
 const vc = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const prevHost = new URL(prev).host;
 vc.redirects = (vc.redirects || []).filter(r => !(r.has || []).some(h => h.type === 'host' && h.value === prevHost));
-vc.redirects.push({ source: '/:path*', has: [{ type: 'host', value: prevHost }], destination: `${next}/:path*`, permanent: true });
+vc.redirects.push({ source: '/(.*)', has: [{ type: 'host', value: prevHost }], destination: `${next}/$1`, permanent: true });
 writeFileSync('vercel.json', JSON.stringify(vc, null, 2) + '\n');
 
 // self-check: nothing still points at the old origin

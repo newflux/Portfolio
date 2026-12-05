@@ -3,14 +3,14 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "santosh-v-portfolio.vercel.app"
         }
       ],
-      "destination": "https://santoshv.cogniwire.tech/:path*",
+      "destination": "https://santoshv.cogniwire.tech/$1",
       "permanent": true
     }
   ]
