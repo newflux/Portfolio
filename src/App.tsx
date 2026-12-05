@@ -7,7 +7,7 @@ const scripts = [
   'js/vendor/gsap.min.js',
   'js/vendor/ScrollTrigger.min.js',
   'js/vendor/lenis.min.js',
-  'js/index.js'
+  'js/home.js'
 ];
 
 function App() {
