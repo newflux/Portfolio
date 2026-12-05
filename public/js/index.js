@@ -425,10 +425,7 @@ async function setupScrollReveal() {
 
   const revealWrap = document.getElementById('reveal-image-wrap');
   const revealSeq = document.querySelectorAll('.reveal-seq');
-  const canvas = document.getElementById('reveal-canvas');
-  const ctx = canvas.getContext('2d');
 
-  
   const phraseEl = document.getElementById('reveal-phrase');
   phraseEl.innerHTML = [...phraseEl.textContent].map(ch =>
     `<span class="rp-char" style="display:inline-block;">${ch === ' ' ? ' ' : ch}</span>`
@@ -437,130 +434,6 @@ async function setupScrollReveal() {
   gsap.set(phraseChars, isMobile ? { opacity: 0 } : { opacity: 0, filter: 'blur(10px)' });
 
   
-  const FRAME_DIR = 'assets/images/hero%20sequence/';
-  const FRAME_EXT = '.jpg';
-  const FRAME_PAD = 4;
-  const TOTAL_FRAMES = 341;
-  const FRAME_CACHE_KEY = '20260416-r2'; 
-  const frameUrl = n => `${FRAME_DIR}${String(n).padStart(FRAME_PAD, '0')}${FRAME_EXT}?v=${FRAME_CACHE_KEY}`;
-
-  const frames = new Array(TOTAL_FRAMES);
-  let loadedFrameIdx = [];
-  let totalFrames = 0;
-  let drawnIdx = -1;
-
-  function rebuildLoadedFrameIndex() {
-    loadedFrameIdx = [];
-    for (let i = 0; i < frames.length; i++) {
-      if (frames[i] && frames[i].naturalWidth) loadedFrameIdx.push(i);
-    }
-    totalFrames = loadedFrameIdx.length;
-  }
-
-  
-  canvas.style.willChange = 'transform';
-
-  function resizeCanvas() {
-    
-    const dpr = isSlowHardware ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(window.innerWidth * dpr);
-    canvas.height = Math.round(window.innerHeight * dpr);
-    if (drawnIdx >= 0) { const i = drawnIdx; drawnIdx = -1; drawFrame(i); }
-  }
-  let _lastDrawMs = 0;
-  function drawFrame(i) {
-    if (i === drawnIdx) return;
-    
-    if (isSlowHardware) {
-      const now = performance.now();
-      if (now - _lastDrawMs < 32) return;
-      _lastDrawMs = now;
-    }
-    if (i < 0 || i >= frames.length) return;
-    const img = frames[i];
-    if (!(img && img.naturalWidth)) return;
-    const cw = canvas.width, ch = canvas.height;
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    const s = Math.max(cw / iw, ch / ih);
-    const dw = iw * s, dh = ih * s;
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
-    drawnIdx = i;
-  }
-  function probe(n) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = frameUrl(n);
-    });
-  }
-  async function probeWithRetry(n, attempts = 3) {
-    for (let k = 0; k < attempts; k++) {
-      const img = await probe(n);
-      if (img) return img;
-    }
-    return null;
-  }
-  async function loadFirstBatch() {
-    const first = await probeWithRetry(1, 3);
-    if (!first) { console.error('Frame 1 failed to load!'); return 0; }
-    frames[0] = first;
-    rebuildLoadedFrameIndex();
-    resizeCanvas();
-    drawFrame(0);
-
-    const SPEED_BATCH = 10;
-    const t0 = performance.now();
-    const batchNums = Array.from({ length: Math.min(SPEED_BATCH, TOTAL_FRAMES - 1) }, (_, k) => k + 2);
-    await Promise.all(batchNums.map(async n => {
-      const img = await probeWithRetry(n, 2);
-      if (img) frames[n - 1] = img;
-    }));
-    const elapsed = performance.now() - t0;
-    rebuildLoadedFrameIndex();
-    return elapsed > 4000 ? 3 : elapsed > 2000 ? 2 : 1;
-  }
-
-  async function loadRemainingFrames(skip) {
-    const BATCH_END = 11;
-    const toLoad = [];
-    for (let i = BATCH_END + 1; i <= TOTAL_FRAMES; i++) {
-      if (skip <= 1 || i % skip === 0) toLoad.push(i);
-    }
-    let cursor = 0;
-    const failed = [];
-    
-    
-    const CONCURRENCY = isSlowHardware ? 2 : 6;
-    const worker = async () => {
-      while (cursor < toLoad.length) {
-        const n = toLoad[cursor++];
-        if (frames[n - 1]?.naturalWidth) continue;
-        const img = await probeWithRetry(n, 2);
-        if (img) { frames[n - 1] = img; rebuildLoadedFrameIndex(); }
-        else failed.push(n);
-      }
-    };
-    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-    for (const n of [...failed]) {
-      const img = await probeWithRetry(n, 2);
-      if (img) { frames[n - 1] = img; rebuildLoadedFrameIndex(); }
-    }
-  }
-
-  window.addEventListener('resize', resizeCanvas);
-  let frameSkip = await loadFirstBatch();
-  if (isMobile) frameSkip = Math.max(frameSkip, 3);
-
-  if (totalFrames === 0) {
-    console.error('No reveal frames loaded.');
-    return;
-  }
-
-  loadRemainingFrames(frameSkip).catch(err => console.error('Frame background load error:', err));
-
   const introSettledY = Number(gsap.getProperty(pContent, 'y')) || 0;
   
   const introXvw = `${_introSettledXvw}vw`;
@@ -605,13 +478,11 @@ async function setupScrollReveal() {
   const REVEAL_PHASE_DURATION = 0.7;
   const FRAME_PROGRESS_AT_EXIT_START = 0.82;
 
+  // The fractured brain (src/brainFracture.ts) renders itself; this just hands it the scroll position.
   function drawFrameAtProgress(progress) {
-    if (totalFrames === 0) return;
-    const clamped = Math.min(1, Math.max(0, progress));
-    const loadedPos = Math.round(clamped * (totalFrames - 1));
-    const sourceIdx = loadedFrameIdx[loadedPos];
-    if (sourceIdx == null) return;
-    drawFrame(sourceIdx);
+    const p = Math.min(1, Math.max(0, progress));
+    window.__brainP = p;
+    if (window.brainFracture) window.brainFracture(p);
   }
 
   ScrollTrigger.create({
@@ -644,10 +515,7 @@ async function setupScrollReveal() {
   
   
   
-  if (!isMobile && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)'))) {
-    gsap.set(revealOverlay, { backdropFilter: 'blur(0px)' });
-    exitTl.to(revealOverlay, { backdropFilter: 'blur(16px)', ease: 'none', duration: 1 }, 0);
-  }
+  // (no backdrop blur here: a full-screen blur over the live WebGL canvas stalled the GPU for 0.5–2s)
   const phraseExitTl = gsap.timeline({ paused: true });
   phraseExitTl.to(phraseChars, {
     opacity: 0,
@@ -1848,7 +1716,7 @@ function setupProjectsSection() {
 
   const PROJECTS = {
     'cogniwire': {
-      desc: "My company. As Founder & CEO, I lead Cogniwire's mission to build brain-computer interfaces that change how people interact with technology, spanning neurotech hardware, signal-processing software and the brand itself. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
+      desc: "My company, Cogniwire LLP. As Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
       category: 'Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
       link: 'https://cogniwire.tech',
       images: ['assets/images/projects/Cogniwire/1.png', 'assets/images/projects/Cogniwire/2.png', 'assets/images/projects/Cogniwire/3.png']
@@ -1860,7 +1728,7 @@ function setupProjectsSection() {
       images: ['assets/images/projects/Madhwa/1.png', 'assets/images/projects/Madhwa/2.png']
     },
     'rehave': {
-      desc: "My most ambitious hardware-software crossover. Designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.",
+      desc: "Cogniwire's flagship: a custom EEG headset that assesses and trains cognitive load. My most ambitious hardware-software crossover. I designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.",
       category: 'Neurotech Hardware', year: '2026', tags: ['PCB Design', 'CAD', 'Hardware'],
       images: ['assets/images/projects/Rehave/1.png', 'assets/images/projects/Rehave/2.png', 'assets/images/projects/Rehave/3.png', 'assets/images/projects/Rehave/4.png', 'assets/images/projects/Rehave/5.png', 'assets/images/projects/Rehave/6.png']
     },

@@ -32,6 +32,10 @@ function App() {
     };
     
     loadSequential();
+
+    // three.js + model load in their own chunk so the hero paints first
+    const c = document.getElementById('reveal-canvas') as HTMLCanvasElement | null;
+    if (c) import('./brainFracture').then(m => m.mountBrain(c));
   }, []);
 
   return (
@@ -127,7 +131,7 @@ function App() {
           </h2>
 
           <p className="about-body">
-            i'm the founder &amp; ceo of <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a>, a neurotech company building Brain-Computer Interfaces (BCI) from bangalore. i turn <span className="key-term">complex technical primitives</span> into functional, memorable products, from custom neurotech hardware and signal processing to embedded systems, ML and high-performance web experiences.
+            i'm the founder &amp; ceo of <a className="key-term" href="https://cogniwire.tech" target="_blank" rel="noopener">cogniwire</a>, a neurotech company building Brain-Computer Interfaces (BCI) from bangalore. i turn <span className="key-term">complex technical primitives</span> into functional, memorable products, from custom neurotech hardware and signal processing to embedded systems, ML and high-performance web experiences. our EEG prototype has been validated at <span className="key-term">Spandana Hospital</span> and <span className="key-term">Bangalore Neural Centre</span>, and i lead a 12-person team of engineers, designers and researchers.
           </p>
           
           <div style={{ marginTop: '3rem' }}>
@@ -146,13 +150,13 @@ function App() {
       <div className="projects-inner">
         <div className="projects-list" id="projects-list">
           <div className="proj-item" data-id="cogniwire" data-img="assets/images/projects/Cogniwire/1.png" data-date="09 2025">Cogniwire</div>
+          <div className="proj-item" data-id="envisys" data-img="assets/images/projects/Envisys/1.jpg" data-date="11 2026">Envisys</div>
           <div className="proj-item" data-id="madhwa" data-img="assets/images/projects/Madhwa/1.png" data-date="03 2026">Madhwa</div>
           <div className="proj-item" data-id="rehave" data-img="assets/images/projects/Rehave/1.png" data-date="06 2026">Rehave</div>
           <div className="proj-item" data-id="aura-exe" data-img="assets/images/projects/AuraExe/1.png" data-date="08 2026">Aura EXE</div>
           <div className="proj-item" data-id="matha-app" data-img="assets/images/projects/MathaApp/1.png" data-date="09 2026">Matha App</div>
           <div className="proj-item" data-id="kharosthi" data-img="assets/images/projects/Kharosthi/1.jpg" data-date="05 2024">Kharosthi</div>
           <div className="proj-item" data-id="yanam-robo" data-img="assets/images/projects/YanamRobo/1.jpg" data-date="07 2025">Yanam Robo</div>
-          <div className="proj-item" data-id="envisys" data-img="assets/images/projects/Envisys/1.jpg" data-date="11 2026">Envisys</div>
         </div>
       </div>
     </div>
@@ -161,13 +165,13 @@ function App() {
   <section className="circle-gallery" id="circle-gallery">
     <div className="circle-gallery-pin" id="circle-gallery-pin">
       <img className="cg-img" src="assets/images/projects/Covers/1.jpeg" alt="Cogniwire" width="3000" height="2250" />
+      <img className="cg-img" src="assets/images/projects/Envisys/1.jpg" alt="Envisys" width="1200" height="630" />
       <img className="cg-img" src="assets/images/projects/Covers/2.jpeg" alt="Madhwa" width="4000" height="3000" />
       <img className="cg-img" src="assets/images/projects/Covers/3.jpeg" alt="Rehave" width="3000" height="2250" />
       <img className="cg-img" src="assets/images/projects/Covers/4.jpeg" alt="Aura EXE" width="7257" height="5443" />
       <img className="cg-img" src="assets/images/projects/Covers/5.jpeg" alt="Matha App" width="2667" height="2000" />
       <img className="cg-img" src="assets/images/projects/Covers/6.jpeg" alt="Kharosthi" width="2667" height="2000" />
       <img className="cg-img" src="assets/images/projects/Covers/7.jpeg" alt="Yanam Robo" width="2667" height="2000" />
-      <img className="cg-img" src="assets/images/projects/Envisys/1.jpg" alt="Envisys" width="1200" height="630" />
       <p className="cg-phrase" id="cg-phrase">Each project is a chance to <span className="other-accent">learn</span>, <span className="other-accent">experiment</span> and push my limits.</p>
     </div>
   </section>
@@ -329,7 +333,7 @@ function App() {
       </div>
 
       <div className="contact-frame" id="contact-frame">
-        <img className="contact-frame-img" id="contact-frame-img" src="assets/images/art/eeg.webp" alt=""
+        <img className="contact-frame-img" id="contact-frame-img" src="assets/images/art/eeg.webp" alt="Abstract EEG brainwave artwork"
           loading="lazy" decoding="async" />
         <span className="frame-corner tl"></span>
         <span className="frame-corner tr"></span>
@@ -343,7 +347,7 @@ function App() {
       </div>
 
       <div className="contact-frame" id="contact-frame-2">
-        <img className="contact-frame-img" id="contact-frame-img-2" src="assets/images/art/neural.webp" alt=""
+        <img className="contact-frame-img" id="contact-frame-img-2" src="assets/images/art/neural.webp" alt="Abstract neural network artwork"
           loading="lazy" decoding="async" />
         <span className="frame-corner tl"></span>
         <span className="frame-corner tr"></span>
@@ -369,6 +373,10 @@ function App() {
           <a className="chr-hover footer-mail" data-chr-footer="santoshv@cogniwire.tech"
             href="mailto:santoshv@cogniwire.tech" aria-label="Send an email"></a>
           <span className="chr-hover footer-date" data-chr-footer="© 2026"></span>
+          <p className="footer-credit">
+            Brain model derived from <a href="https://www.z-anatomy.com" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> (CC BY-SA 4.0),
+            based on BodyParts3D © The Database Center for Life Science (CC BY-SA 2.1 JP). Fractured model shared under CC BY-SA 4.0.
+          </p>
         </div>
         <nav className="footer-top-col" aria-label="Social links">
           <a className="chr-hover" data-chr-footer="GitHub" href="https://github.com/newflux" target="_blank" rel="noopener noreferrer" aria-label="GitHub"></a>
@@ -403,7 +411,7 @@ function App() {
         <span className="proj-date" id="proj-date">01 2025</span>
         <span className="proj-label">Preview</span>
       </div>
-      <img id="proj-cover" src="assets/images/projects/Cogniwire/1.png" alt="" width="1333" height="1000" />
+      <img id="proj-cover" src="assets/images/projects/Cogniwire/1.png" alt="Selected project preview" width="1333" height="1000" />
     </div>
   </div>
   <div className="proj-cursor" id="proj-cursor">See project</div>

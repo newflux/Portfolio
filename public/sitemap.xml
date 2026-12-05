@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://santosh-v-portfolio.vercel.app/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://santosh-v-portfolio.vercel.app/works</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://santosh-v-portfolio.vercel.app/info</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://santosh-v-portfolio.vercel.app/contact</loc><lastmod>2026-12-04</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://santoshv.cogniwire.tech/</loc><lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/profile/me.avif</image:loc><image:title>Santosh V, Founder &amp; CEO of Cogniwire</image:title></image:image></url>
+  <url><loc>https://santoshv.cogniwire.tech/works</loc><lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Cogniwire/1.png</image:loc><image:title>Cogniwire</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Cogniwire/2.png</image:loc><image:title>Cogniwire</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Envisys/1.jpg</image:loc><image:title>Envisys</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Envisys/2.webp</image:loc><image:title>Envisys</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Madhwa/1.png</image:loc><image:title>Madhwa Hrudayavaasa</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Madhwa/2.png</image:loc><image:title>Madhwa Hrudayavaasa</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Rehave/1.png</image:loc><image:title>Rehave</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Rehave/2.png</image:loc><image:title>Rehave</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/AuraExe/1.png</image:loc><image:title>Aura.exe</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/AuraExe/2.png</image:loc><image:title>Aura.exe</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/MathaApp/1.png</image:loc><image:title>Matha App</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/MathaApp/2.png</image:loc><image:title>Matha App</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/Kharosthi/1.jpg</image:loc><image:title>Kharosthi Decryptor</image:title></image:image>
+    <image:image><image:loc>https://santoshv.cogniwire.tech/assets/images/projects/YanamRobo/1.jpg</image:loc><image:title>Yanam Robo</image:title></image:image></url>
+  <url><loc>https://santoshv.cogniwire.tech/info</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://santoshv.cogniwire.tech/contact</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

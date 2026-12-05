@@ -16,21 +16,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Santosh V | Founder &amp; CEO of Cogniwire</title>
     <meta name="description" content="Santosh V is the Founder &amp; CEO of Cogniwire (cogniwire.tech), a Bangalore-based neurotech company building brain-computer interfaces. Engineer across BCI hardware, embedded systems, ML and interactive web.">
-    <link rel="canonical" href="https://santosh-v-portfolio.vercel.app/contact">
+    <link rel="canonical" href="https://santoshv.cogniwire.tech/contact">
     <meta name="author" content="Santosh V">
     <meta name="theme-color" content="#0a0a0a">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Santosh V">
-    <meta property="og:url" content="https://santosh-v-portfolio.vercel.app/contact">
+    <meta property="og:url" content="https://santoshv.cogniwire.tech/contact">
     <meta property="og:title" content="Contact | Santosh V, Founder &amp; CEO of Cogniwire">
     <meta property="og:description" content="Santosh V is the Founder &amp; CEO of Cogniwire (cogniwire.tech), a Bangalore-based neurotech company building brain-computer interfaces. Engineer across BCI hardware, embedded systems, ML and interactive web.">
-    <meta property="og:image" content="https://santosh-v-portfolio.vercel.app/og.jpg">
+    <meta property="og:image" content="https://santoshv.cogniwire.tech/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact | Santosh V, Founder &amp; CEO of Cogniwire">
     <meta name="twitter:description" content="Santosh V is the Founder &amp; CEO of Cogniwire (cogniwire.tech), a Bangalore-based neurotech company building brain-computer interfaces. Engineer across BCI hardware, embedded systems, ML and interactive web.">
-    <meta name="twitter:image" content="https://santosh-v-portfolio.vercel.app/og.jpg">
+    <meta name="twitter:image" content="https://santoshv.cogniwire.tech/og.jpg">
     
     <link rel="icon" type="image/png" href="/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,12 +39,17 @@
     
     <link rel="stylesheet" href="/styles/index.css">
     <style>
+/* Samarkan (Titivillus Foundry, shareware — see /fonts/samarkan-README.txt). Declared for both styles so it is never fake-slanted. */
+@font-face { font-family: 'Samarkan'; font-style: normal; font-display: swap; src: url('/fonts/samarkan.ttf') format('truetype'); }
+@font-face { font-family: 'Samarkan'; font-style: italic; font-display: swap; src: url('/fonts/samarkan.ttf') format('truetype'); }
+
       body {
         background-color: #0a0a0a;
         color: #fff;
         margin: 0;
         padding: 0;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
       }
 
       /* ── Heaven / portal background (same as info page) ─────────── */
@@ -68,13 +73,12 @@
       /* ── Page shell ──────────────────────────────────────────────── */
       .contact-page-container {
         padding: 2.5rem 4rem;
-        height: 100vh;
+        min-height: 100vh;
         box-sizing: border-box;
         position: relative;
         display: flex;
         flex-direction: column;
         z-index: 1;
-        overflow: hidden;
       }
 
       /* ── Back button ─────────────────────────────────────────────── */
@@ -168,6 +172,10 @@
         margin-bottom: 1rem;
         text-transform: uppercase;
       }
+.ct-mails { margin-top: 3rem; display: grid; gap: 1.6rem; }
+      .ct-mail { display: block; text-decoration: none; color: #fff; font-family: 'Inter Tight', sans-serif; font-size: clamp(1.6rem, 3.4vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.05; transition: color .4s; }
+      .ct-mail span { display: block; font-family: 'Samarkan', 'Tiro Devanagari Sanskrit', serif; font-style: italic; font-size: 1.05rem; letter-spacing: 0; color: #e0261a; margin-bottom: .3rem; }
+      .ct-mail:hover { color: #e0261a; }
       .contact-headline {
         font-family: 'Inter Tight', sans-serif;
         font-size: clamp(2.5rem, 4.5vw, 5rem);
@@ -257,7 +265,8 @@
         .back-btn { top: 2rem; right: 1.5rem; }
       }
     </style>
-  </head>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ContactPage", "@id": "https://santoshv.cogniwire.tech/contact#page", "url": "https://santoshv.cogniwire.tech/contact", "name": "Contact Santosh V", "isPartOf": {"@id": "https://santoshv.cogniwire.tech/#website"}, "about": {"@id": "https://santoshv.cogniwire.tech/#person"}}, {"@type": "Person", "@id": "https://santoshv.cogniwire.tech/#person", "name": "Santosh V", "url": "https://santoshv.cogniwire.tech/", "image": "https://santoshv.cogniwire.tech/assets/images/profile/me.avif", "jobTitle": "Founder & CEO", "worksFor": {"@id": "https://santoshv.cogniwire.tech/#cogniwire"}, "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"}, "email": "mailto:santoshv@cogniwire.tech", "sameAs": ["https://www.linkedin.com/in/meflux/", "https://github.com/newflux"], "knowsAbout": ["Brain-computer interfaces", "EEG", "Neurotechnology", "Signal processing", "Embedded systems", "PCB design", "Machine learning", "Web development", "Three.js", "GSAP"], "award": ["Grand Champions (1st place), Anveshana National Science Fair (2026)", "Winner (1st place), Startup Saga, Belagavi (2026)", "Best Hardware Project, National Hackathon, SRMIST Delhi (2026)", "3rd place, State Hackathon, SJCIT (2026)", "Exhibitor, IMTEX, BIEC Bengaluru (2026)"], "contactPoint": [{"@type": "ContactPoint", "contactType": "projects and collaborations", "email": "santoshv@cogniwire.tech"}, {"@type": "ContactPoint", "contactType": "partnerships and investors", "email": "ceo@cogniwire.tech"}]}, {"@type": "Organization", "@id": "https://santoshv.cogniwire.tech/#cogniwire", "name": "Cogniwire", "legalName": "Cogniwire LLP", "url": "https://cogniwire.tech", "description": "Neurotechnology startup building accessible, cost-effective EEG solutions for psychologists and researchers.", "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"}, "founder": {"@id": "https://santoshv.cogniwire.tech/#person"}, "sameAs": ["https://www.linkedin.com/company/cognisync-tech/", "https://x.com/Cognisynctech", "https://www.instagram.com/cognisync.tech/"]}]}</script>
+</head>
   <body>
     <div class="ambient-glow"></div>
     <div class="heaven-bg"></div>
@@ -301,6 +310,10 @@
               If you have a project in mind, an ambitious idea, I'd be glad to discuss it with you 
               and explore a potential collaboration.
             </p>
+            <div class="ct-mails">
+              <a class="ct-mail" href="mailto:santoshv@cogniwire.tech"><span>Projects &amp; collaborations</span>santoshv@cogniwire.tech</a>
+              <a class="ct-mail" href="mailto:ceo@cogniwire.tech"><span>Partnerships &amp; investors</span>ceo@cogniwire.tech</a>
+            </div>
           </div>
 
           <div class="links-grid" style="grid-template-columns: repeat(2, 1fr);">

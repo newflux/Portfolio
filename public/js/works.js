@@ -1,505 +1,270 @@
-    
+// Work: an image-led editorial grid (reveal on scroll) and a full-screen case study per project.
+(function () {
+  'use strict';
 
-    var isEn = window.__I18N_LANG === 'en';
-
-    var PROJECTS = [
-  { id: 'cogniwire', title: 'Cogniwire', desc: "My company. As Founder & CEO, I lead Cogniwire's mission to build brain-computer interfaces that change how people interact with technology, spanning neurotech hardware, signal-processing software and the brand itself. I also designed and engineered cogniwire.tech end-to-end with GSAP.", category: 'Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'], cover: '/assets/images/projects/Cogniwire/1.png' },
-  { id: 'madhwa', title: 'Madhwa Hrudayavaasa', desc: "A high-traffic web platform built for a podcast channel (~15k followers). Integrated custom ASCII art algorithms and automated Google API DevOps pipelines to dynamically fetch and deploy new podcast catalogues instantly upon upload.", category: 'Web Platform', year: '2026', tags: ['API Integration', 'DevOps', 'ASCII Art'], cover: '/assets/images/projects/Madhwa/1.png' },
-  { id: 'rehave', title: 'Rehave', desc: "My most ambitious hardware-software crossover. Designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.", category: 'Neurotech Hardware', year: '2026', tags: ['PCB Design', 'CAD', 'Hardware'], cover: '/assets/images/projects/Rehave/1.PNG' },
-  { id: 'aura-exe', title: 'Aura.exe', desc: "A 3-iteration neuro-analysis ecosystem. Evolved from a Vue web app, to a React/Electron hybrid, into a blazing-fast C++ standalone application. Leveraged DSP and ML algorithms to decode raw brain signals in real-time and generate analytical PDF reports, backed by Supabase auth and 3D visualizers.", category: 'Standalone Application', year: '2026', tags: ['C++', 'Electron', 'Machine Learning', 'Supabase'], cover: '/assets/images/projects/AuraExe/1.png' },
-  { id: 'matha-app', title: 'Matha App', desc: "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. Built in React Native, I architected the full frontend: secure payments, seamless bookings, receipt generation and real-time analytics.", category: 'Mobile Application', year: '2026', tags: ['React Native', 'Mobile Dev', 'Payments'], cover: '/assets/images/projects/MathaApp/1.png' },
-  { id: 'kharosthi', title: 'Kharosthi Decryptor', desc: "A bespoke machine learning framework built to decrypt and translate the ancient Kharosthi script into English. Leveraged NLTK and advanced ML classification models to parse unknown linguistic patterns.", category: 'Machine Learning Framework', year: '2024', tags: ['Python', 'NLTK', 'AI/ML'], cover: '/assets/images/projects/Kharosthi/1.jpg' },
-  { id: 'yanam-robo', title: 'Yanam Robo', desc: "An autonomous vehicular robot trained entirely on native Kannada voice commands. Engineered using SLAM algorithms and custom embedded hardware (Raspberry Pi/MCUs). Trained against a massive localized dataset to navigate and respond dynamically.", category: 'Autonomous Robotics', year: '2025', tags: ['SLAM', 'Embedded Systems', 'Computer Vision'], cover: '/assets/images/projects/YanamRobo/1.jpg' },
-  { id: 'envisys', title: 'Envisys', desc: "Designed and developed the company website for Envisys Technologies, a Bengaluru manufacturer of environmental test chambers for aerospace, automotive and defense. A fast product site covering their full chamber range, testing services, rentals and after-sales support.", category: 'Company Website', year: '2026', tags: ['Web Design', 'Frontend', 'Product Site'], cover: '/assets/images/projects/Envisys/1.jpg' }
+  var PROJECTS = [
+  {
+    "id": "cogniwire",
+    "title": "Cogniwire",
+    "desc": "My company, Cogniwire LLP. As Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
+    "role": "Founder & CEO",
+    "year": "2025",
+    "tags": [
+      "Neurotech",
+      "BCI",
+      "Founder"
+    ],
+    "images": [
+      "/assets/images/projects/Cogniwire/1.png",
+      "/assets/images/projects/Cogniwire/2.png",
+      "/assets/images/projects/Cogniwire/3.png"
+    ],
+    "link": "https://cogniwire.tech"
+  },
+  {
+    "id": "envisys",
+    "title": "Envisys",
+    "desc": "Designed and developed the company website for Envisys Technologies, a Bengaluru manufacturer of environmental test chambers for aerospace, automotive and defense. A fast product site covering their full chamber range, testing services, rentals and after-sales support.",
+    "role": "Company Website",
+    "year": "2026",
+    "tags": [
+      "Web Design",
+      "Frontend",
+      "Product Site"
+    ],
+    "images": [
+      "/assets/images/projects/Envisys/1.jpg",
+      "/assets/images/projects/Envisys/2.webp"
+    ],
+    "link": "https://envisystech.com"
+  },
+  {
+    "id": "madhwa",
+    "cover": "/assets/images/projects/Madhwa/2.png",
+    "title": "Madhwa Hrudayavaasa",
+    "desc": "A high-traffic web platform built for a podcast channel (~15k followers). Integrated custom ASCII art algorithms and automated Google API DevOps pipelines to dynamically fetch and deploy new podcast catalogues instantly upon upload.",
+    "role": "Web Platform",
+    "year": "2026",
+    "tags": [
+      "API Integration",
+      "DevOps",
+      "ASCII Art"
+    ],
+    "images": [
+      "/assets/images/projects/Madhwa/1.png",
+      "/assets/images/projects/Madhwa/2.png"
+    ],
+    "link": "https://madhwahrudayavaasa.co.in"
+  },
+  {
+    "id": "rehave",
+    "title": "Rehave",
+    "desc": "Cogniwire's flagship: a custom EEG headset that assesses and trains cognitive load. My most ambitious hardware-software crossover. I designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.",
+    "role": "Neurotech Hardware",
+    "year": "2026",
+    "tags": [
+      "PCB Design",
+      "CAD",
+      "Hardware"
+    ],
+    "images": [
+      "/assets/images/projects/Rehave/1.png",
+      "/assets/images/projects/Rehave/2.png",
+      "/assets/images/projects/Rehave/3.png",
+      "/assets/images/projects/Rehave/4.png",
+      "/assets/images/projects/Rehave/5.png",
+      "/assets/images/projects/Rehave/6.png"
+    ],
+    "link": null
+  },
+  {
+    "id": "aura-exe",
+    "title": "Aura.exe",
+    "desc": "A 3-iteration neuro-analysis ecosystem. Evolved from a Vue web app, to a React/Electron hybrid, into a blazing-fast C++ standalone application. Leveraged DSP and ML algorithms to decode raw brain signals in real-time and generate analytical PDF reports, backed by Supabase auth and 3D visualizers.",
+    "role": "Standalone Application",
+    "year": "2026",
+    "tags": [
+      "C++",
+      "Electron",
+      "Machine Learning",
+      "Supabase"
+    ],
+    "images": [
+      "/assets/images/projects/AuraExe/1.png",
+      "/assets/images/projects/AuraExe/2.png",
+      "/assets/images/projects/AuraExe/3.png",
+      "/assets/images/projects/AuraExe/4.png"
+    ],
+    "link": null
+  },
+  {
+    "id": "matha-app",
+    "title": "Matha App",
+    "desc": "The official Android app of Sriman Madhava Teertha Matha, live on Google Play. Built in React Native, I architected the full frontend: secure payments, seamless bookings, receipt generation and real-time analytics.",
+    "role": "Mobile Application",
+    "year": "2026",
+    "tags": [
+      "React Native",
+      "Mobile Dev",
+      "Payments"
+    ],
+    "images": [
+      "/assets/images/projects/MathaApp/1.png",
+      "/assets/images/projects/MathaApp/2.png",
+      "/assets/images/projects/MathaApp/3.png"
+    ],
+    "link": "https://play.google.com/store/apps/details?id=com.muttmobile&hl=en"
+  },
+  {
+    "id": "kharosthi",
+    "title": "Kharosthi Decryptor",
+    "desc": "A bespoke machine learning framework built to decrypt and translate the ancient Kharosthi script into English. Leveraged NLTK and advanced ML classification models to parse unknown linguistic patterns.",
+    "role": "Machine Learning Framework",
+    "year": "2024",
+    "tags": [
+      "Python",
+      "NLTK",
+      "AI/ML"
+    ],
+    "images": [
+      "/assets/images/projects/Kharosthi/1.jpg"
+    ],
+    "link": null
+  },
+  {
+    "id": "yanam-robo",
+    "title": "Yanam Robo",
+    "desc": "An autonomous vehicular robot trained entirely on native Kannada voice commands. Engineered using SLAM algorithms and custom embedded hardware (Raspberry Pi/MCUs). Trained against a massive localized dataset to navigate and respond dynamically.",
+    "role": "Autonomous Robotics",
+    "year": "2025",
+    "tags": [
+      "SLAM",
+      "Embedded Systems",
+      "Computer Vision"
+    ],
+    "images": [
+      "/assets/images/projects/YanamRobo/1.jpg"
+    ],
+    "link": "https://www.youtube.com/watch?v=HwEFCBI_ZVM"
+  }
 ];
 
-    
-    PROJECTS = [PROJECTS[0]].concat(PROJECTS.slice(1).reverse());
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var list = document.getElementById('w-list');
+  var caseEl = document.getElementById('w-case');
+  var caseBody = document.getElementById('w-case-body');
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-    var TOTAL = PROJECTS.length;
-    var cube = document.getElementById('cube');
-    var faces = document.querySelectorAll('.cube-face');
+  document.getElementById('w-count').textContent = '(' + pad(PROJECTS.length) + ')';
 
+  // ---- cards ----
+  list.innerHTML = ''; // drop the crawlable text list baked into the HTML
+  PROJECTS.forEach(function (p, i) {
+    var phones = p.images.length > 1 && p.id === 'matha-app'; // portrait phone shots: show three side by side, never stretched
+    var media = phones
+      ? '<div class="w-card-phones">' + p.images.slice(0, 3).map(function (src) { return '<img src="' + esc(src) + '" alt="" loading="lazy">'; }).join('') + '</div>'
+      : '<img class="w-card-img" src="' + esc(p.cover || p.images[0]) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '">';
+    var li = document.createElement('li');
+    li.className = 'w-card w-card--' + (i % 4);
+    li.innerHTML =
+      '<button class="w-card-btn" data-i="' + i + '" aria-label="Open ' + esc(p.title) + ' case study">' +
+        '<span class="w-card-media' + (phones ? ' is-phones' : '') + '">' + media + '<span class="w-card-view" aria-hidden="true">View</span></span>' +
+        '<span class="w-card-meta">' +
+          '<span class="w-card-n">' + pad(i + 1) + '</span>' +
+          '<span class="w-card-t">' + esc(p.title) + '</span>' +
+          '<span class="w-card-r">' + esc(p.role) + ' &middot; ' + esc(p.year) + '</span>' +
+        '</span>' +
+      '</button>';
+    list.appendChild(li);
+  });
 
-    
-    var BASE_ANGLES = [0, -90, -180, 90];
-    var halfH = 0;
+  // ---- smooth scroll ----
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.08 });
+    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
 
-    function frontFace(r) {
-      return (4 - (((r % 4) + 4) % 4)) % 4;
-    }
-    function wrapProject(r) {
-      return ((r % TOTAL) + TOTAL) % TOTAL;
-    }
+  // ---- intro ----
+  var g = window.gsap;
+  if (g) {
+    g.set('.w-mask > span', { yPercent: 110 });
+    var tl = g.timeline({ defaults: { ease: 'expo.out' } });
+    tl.to('#w-intro', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' })
+      .to('.w-title .w-mask > span', { yPercent: 0, duration: 1.3, stagger: 0.08 }, '-=0.45')
+      .from(['.w-kicker', '.w-lede', '.w-count'], { opacity: 0, y: 20, duration: 1, stagger: 0.06 }, '-=1')
+      ;
+  } else {
+    document.getElementById('w-intro').remove();
+  }
 
-    function measureCube() {
-      var vp = document.getElementById('cube-viewport');
-      halfH = vp.offsetHeight / 2;
-      for (var i = 0; i < 4; i++) {
-        faces[i].style.transform = 'rotateX(' + BASE_ANGLES[i] + 'deg) translateZ(' + halfH + 'px)';
-      }
-      setCubeAngle(displayAngle);
-      layoutRulers();
-    }
-
-    function setCubeAngle(deg) {
-      cube.style.transform = 'translateZ(' + (-halfH) + 'px) rotateX(' + deg + 'deg)';
-    }
-
-
-    
-    var faceOwner = [-1, -1, -1, -1];
-
-    function populateFace(fIdx, pIdx) {
-      if (faceOwner[fIdx] === pIdx) return;
-      faceOwner[fIdx] = pIdx;
-      var proj = PROJECTS[pIdx];
-      var isLeft = pIdx % 2 === 0;
-      faces[fIdx].innerHTML =
-        '<div class="face-content ' + (isLeft ? 'layout-left' : 'layout-right') + '">' +
-          '<div class="face-cover">' +
-            '<div class="face-name">' + proj.title + '</div>' +
-            '<img src="' + proj.cover + '" alt="' + proj.title + '" decoding="async">' +
-          '</div>' +
-          '<div class="face-info">' +
-            '<div class="face-info-bg"><img src="' + proj.cover + '" alt="" decoding="async"></div>' +
-            '<div class="face-info-content">' +
-              '<div class="face-category">' + proj.category + '</div>' +
-              '<div class="face-year">' + proj.year + '</div>' +
-              '<div class="face-desc">' + proj.desc + '</div>' +
-              '<div class="face-tags">' + proj.tags.map(function(t) { return '<span class="face-tag">' + t + '</span>'; }).join('') + '</div>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-    }
-
-    function syncFaces(r) {
-      for (var offset = -1; offset <= 2; offset++) {
-        populateFace(frontFace(r + offset), wrapProject(r + offset));
-      }
-    }
-
-
-    
-    var RULER_SEG = 100;
-    var RULER_TICKS_PER_SEG = 10;
-    var RULER_TICK_SPACING = RULER_SEG / RULER_TICKS_PER_SEG;
-    var RULER_BOW = 48;
-    var RULER_W = 80;
-    var RULER_PAD = 4;
-
-    var rulerLeftCanvas = document.getElementById('ruler-left');
-    var rulerRightCanvas = document.getElementById('ruler-right');
-    var rulerLeftCtx = null;
-    var rulerRightCtx = null;
-    var rulerDPR = window.devicePixelRatio || 1;
-    var rulerH = 0;
-
-    function curveX(vy, h, bow) {
-      var t = vy / h;
-      return bow * 4 * t * (1 - t);
-    }
-
-    function setupRulerCanvases() {
-      var vp = document.getElementById('cube-viewport');
-      var vpRect = vp.getBoundingClientRect();
-      var gap = 16;
-      rulerH = vpRect.height;
-
-      [rulerLeftCanvas, rulerRightCanvas].forEach(function(c) {
-        c.style.width = RULER_W + 'px';
-        c.style.height = rulerH + 'px';
-        c.style.marginTop = (-rulerH / 2) + 'px';
-        c.width = RULER_W * rulerDPR;
-        c.height = rulerH * rulerDPR;
+  // ---- cards: reveal on enter ----
+  var cards = [].slice.call(list.querySelectorAll('.w-card'));
+  if (g && 'IntersectionObserver' in window) {
+    g.set(cards, { opacity: 0, y: 60 });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        g.to(e.target, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out' });
+        var m = e.target.querySelector('.w-card-media');
+        g.fromTo(m, { clipPath: 'inset(18% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.out' });
       });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    cards.forEach(function (c) { io.observe(c); });
+  }
 
-      rulerLeftCanvas.style.left = (vpRect.left - gap - RULER_W) + 'px';
-      rulerRightCanvas.style.left = (vpRect.right + gap) + 'px';
-
-      rulerLeftCtx = rulerLeftCanvas.getContext('2d');
-      rulerRightCtx = rulerRightCanvas.getContext('2d');
-      rulerLeftCtx.setTransform(rulerDPR, 0, 0, rulerDPR, 0, 0);
-      rulerRightCtx.setTransform(rulerDPR, 0, 0, rulerDPR, 0, 0);
-
-      var cw = document.getElementById('counter-wrap');
-      cw.style.left = (vpRect.right + gap + RULER_W + 12) + 'px';
-      cw.style.top = '50%';
-      cw.style.marginTop = '-1.2rem';
+  // ---- case study ----
+  var lastFocus = null;
+  function openCase(i) {
+    var p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    caseBody.innerHTML =
+      '<p class="c-n">' + pad(i + 1) + ' / ' + pad(PROJECTS.length) + '</p>' +
+      '<h2 class="c-title" id="w-case-title">' + esc(p.title) + '</h2>' +
+      '<p class="c-role">' + esc(p.role) + '</p>' +
+      '<div class="c-meta">' +
+        '<div><span>Year</span>' + esc(p.year) + '</div>' +
+        '<div><span>Focus</span>' + p.tags.map(esc).join(', ') + '</div>' +
+        (p.link ? '<div><span>Live</span><a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.link.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + ' &#8599;</a></div>' : '') +
+      '</div>' +
+      '<p class="c-desc">' + esc(p.desc) + '</p>' +
+      '<div class="c-gallery">' + p.images.map(function (src) { return '<figure><img src="' + esc(src) + '" alt="' + esc(p.title) + ' screenshot" loading="lazy"></figure>'; }).join('') + '</div>' +
+      '<button class="c-next" data-i="' + ((i + 1) % PROJECTS.length) + '"><span>Next project</span><strong>' + esc(next.title) + '</strong></button>';
+    caseEl.hidden = false;
+    caseEl.scrollTop = 0;
+    lastFocus = document.activeElement;
+    if (lenis) lenis.stop();
+    document.documentElement.classList.add('case-open');
+    if (g) {
+      g.fromTo(caseEl, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.9, ease: 'expo.inOut' });
+      g.from(caseBody.children, { y: 40, opacity: 0, duration: 1, stagger: 0.05, ease: 'expo.out', delay: 0.4 });
     }
+    document.getElementById('w-case-close').focus({ preventScroll: true });
+  }
+  function closeCase() {
+    var done = function () {
+      caseEl.hidden = true; caseBody.innerHTML = '';
+      document.documentElement.classList.remove('case-open');
+      if (lenis) lenis.start();
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+    if (g) g.to(caseEl, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'expo.inOut', onComplete: done });
+    else done();
+  }
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('.w-card-btn');
+    if (b) openCase(+b.dataset.i);
+  });
+  caseBody.addEventListener('click', function (e) {
+    var n = e.target.closest('.c-next');
+    if (n) { caseEl.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(function () { openCase(+n.dataset.i); }, reduce ? 0 : 350); }
+  });
+  document.getElementById('w-case-close').addEventListener('click', closeCase);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !caseEl.hidden) closeCase(); });
 
-    function drawRuler(ctx, w, h, side, angle) {
-      ctx.clearRect(0, 0, w, h);
-
-      var scrollPos = (angle / 90) * RULER_SEG;
-      var margin = 20;
-      var minTick = Math.floor((scrollPos - h / 2 - margin) / RULER_TICK_SPACING);
-      var maxTick = Math.ceil((scrollPos + h / 2 + margin) / RULER_TICK_SPACING);
-
-      ctx.lineWidth = 1;
-
-      for (var i = minTick; i <= maxTick; i++) {
-        var tickInSeg = ((i % RULER_TICKS_PER_SEG) + RULER_TICKS_PER_SEG) % RULER_TICKS_PER_SEG;
-        var vy = h / 2 + i * RULER_TICK_SPACING - scrollPos;
-
-        if (vy < -margin || vy > h + margin) continue;
-
-        var tickLen, alpha;
-        if (tickInSeg === 0) { tickLen = 16; alpha = 0.55; }
-        else if (tickInSeg === 5) { tickLen = 10; alpha = 0.3; }
-        else { tickLen = 6; alpha = 0.12; }
-
-        var bowDisp = curveX(Math.max(0, Math.min(h, vy)), h, RULER_BOW);
-
-        var edgeFade = 1;
-        if (vy < 50) edgeFade = vy / 50;
-        else if (vy > h - 50) edgeFade = (h - vy) / 50;
-        edgeFade = Math.max(0, Math.min(1, edgeFade));
-
-        ctx.strokeStyle = 'rgba(255,255,255,' + (alpha * edgeFade) + ')';
-        ctx.beginPath();
-        if (side === 'left') {
-          var sx = (w - RULER_PAD) - bowDisp;
-          ctx.moveTo(sx, vy);
-          ctx.lineTo(sx - tickLen, vy);
-        } else {
-          var sx = RULER_PAD + bowDisp;
-          ctx.moveTo(sx, vy);
-          ctx.lineTo(sx + tickLen, vy);
-        }
-        ctx.stroke();
-      }
-
-      
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (var py = 0; py <= h; py += 2) {
-        var bd = curveX(py, h, RULER_BOW);
-        var x = (side === 'left') ? (w - RULER_PAD) - bd : RULER_PAD + bd;
-        if (py === 0) ctx.moveTo(x, py);
-        else ctx.lineTo(x, py);
-      }
-      ctx.stroke();
-    }
-
-    function layoutRulers() {
-      setupRulerCanvases();
-    }
-
-    function updateRulers(angle) {
-      if (!rulerLeftCtx || !rulerRightCtx) return;
-      drawRuler(rulerLeftCtx, RULER_W, rulerH, 'left', angle);
-      drawRuler(rulerRightCtx, RULER_W, rulerH, 'right', angle);
-    }
-
-
-    
-    var NUM_H = 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize); 
-    var counterStrip = document.getElementById('counter-strip');
-
-    function buildCounter() {
-      var html = '';
-      for (var i = 0; i < TOTAL; i++) {
-        var num = String(i + 1).padStart(2, '0');
-        html += '<div class="counter-num"><span class="dim">/</span> ' + num + '</div>';
-      }
-      counterStrip.innerHTML = html;
-      
-      var firstNum = counterStrip.querySelector('.counter-num');
-      if (firstNum) NUM_H = firstNum.offsetHeight;
-    }
-
-    function updateCounter(angle) {
-      
-      var frac = angle / 90;
-      
-      var wrapped = ((frac % TOTAL) + TOTAL) % TOTAL;
-      counterStrip.style.transform = 'translateY(' + (-wrapped * NUM_H) + 'px)';
-    }
-
-
-    
-    var rawAngle = 0;       
-    var displayAngle = 0;   
-    var rotStep = 0;        
-    var snapTimer = null;
-    var isSnapping = false;
-    var snapTween = null;
-    var snapProxy = { a: 0 };
-    var introTl = null;
-    var lastRenderTimestamp = 0;
-
-    function snapToNearest() {
-      var nearest = Math.round(rawAngle / 90) * 90;
-      if (Math.abs(rawAngle - nearest) < 0.5) {
-        rawAngle = nearest;
-        return;
-      }
-      isSnapping = true;
-      snapProxy.a = rawAngle;
-      snapTween = gsap.to(snapProxy, {
-        a: nearest,
-        duration: 0.5,
-        ease: 'power3.out',
-        onUpdate: function() { rawAngle = snapProxy.a; },
-        onComplete: function() { rawAngle = nearest; isSnapping = false; }
-      });
-    }
-
-    function cancelSnap() {
-      if (isSnapping && snapTween) {
-        snapTween.kill();
-        isSnapping = false;
-      }
-      if (snapTimer) clearTimeout(snapTimer);
-    }
-
-    
-    function onWheel(e) {
-      e.preventDefault();
-      cancelSnap();
-      rawAngle += e.deltaY * 0.22;
-      snapTimer = setTimeout(snapToNearest, 180);
-    }
-    document.addEventListener('wheel', onWheel, { passive: false });
-
-    
-    var touchLastY = 0;
-    document.addEventListener('touchstart', function(e) {
-      touchLastY = e.touches[0].clientY;
-      cancelSnap();
-    }, { passive: true });
-    document.addEventListener('touchmove', function(e) {
-      e.preventDefault();
-      var y = e.touches[0].clientY;
-      var delta = touchLastY - y;
-      touchLastY = y;
-      rawAngle += delta * 0.6;
-    }, { passive: false });
-    document.addEventListener('touchend', function() {
-      snapTimer = setTimeout(snapToNearest, 120);
-    }, { passive: true });
-
-    
-    var isDragging = false;
-    var dragLastY = 0;
-    function stopDrag() {
-      if (!isDragging) return;
-      isDragging = false;
-      document.body.style.cursor = '';
-      document.body.style.userSelect = '';
-      snapTimer = setTimeout(snapToNearest, 120);
-    }
-    document.addEventListener('mousedown', function(e) {
-      if (e.button !== 0) return;
-      isDragging = true;
-      dragLastY = e.clientY;
-      cancelSnap();
-      document.body.style.cursor = 'grabbing';
-      document.body.style.userSelect = 'none';
-    });
-    document.addEventListener('mousemove', function(e) {
-      if (!isDragging) return;
-      if (!(e.buttons & 1)) { stopDrag(); return; }
-      var delta = dragLastY - e.clientY;
-      dragLastY = e.clientY;
-      rawAngle += delta * 0.5;
-    });
-    document.addEventListener('mouseup', stopDrag);
-    document.addEventListener('mouseleave', stopDrag);
-    window.addEventListener('blur', stopDrag);
-
-    
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-        e.preventDefault(); cancelSnap();
-        rawAngle = (Math.round(rawAngle / 90) + 1) * 90;
-        snapToNearest();
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-        e.preventDefault(); cancelSnap();
-        rawAngle = (Math.round(rawAngle / 90) - 1) * 90;
-        snapToNearest();
-      }
-    });
-
-
-    
-    function render(timestamp) {
-      
-      if (lastRenderTimestamp > 0 && timestamp - lastRenderTimestamp > 500) {
-        displayAngle = rawAngle;
-      }
-      lastRenderTimestamp = timestamp;
-
-      var lerp = isSnapping ? 0.07 : 0.035;
-      displayAngle += (rawAngle - displayAngle) * lerp;
-
-      
-      if (Math.abs(rawAngle - displayAngle) < 0.05) displayAngle = rawAngle;
-
-      setCubeAngle(displayAngle);
-
-      
-      var newStep = Math.round(-displayAngle / 90);
-      if (newStep !== rotStep) {
-        rotStep = newStep;
-        syncFaces(rotStep);
-      }
-
-      updateRulers(displayAngle);
-      updateCounter(displayAngle);
-
-      requestAnimationFrame(render);
-    }
-
-
-    
-    document.querySelectorAll('[data-chr]').forEach(function(el) {
-      var text = el.dataset.chr;
-      el.removeAttribute('data-chr');
-      el.innerHTML = '';
-      Array.from(text).forEach(function(ch, i) {
-        if (ch === ' ') {
-          el.insertAdjacentHTML('beforeend', '<span style="width:0.35em;display:inline-block">&nbsp;</span>');
-          return;
-        }
-        var wrap = document.createElement('span');
-        wrap.className = 'ch-wrap';
-        wrap.style.setProperty('--i', i);
-        var chHTML = window.getCharHTML ? window.getCharHTML(ch) : ch;
-        wrap.innerHTML = '<span class="ch-top">' + chHTML + '</span><span class="ch-bot">' + chHTML + '</span>';
-        el.appendChild(wrap);
-      });
-    });
-
-
-    
-    var fromIndexTransition = sessionStorage.getItem('work-transition') === '1';
-    var backBtnEl = document.getElementById('back-btn');
-    var isLeavingWithFade = false;
-
-    function isOnBackTrapState() {
-      return !!(window.history.state && window.history.state.__workBackTrap);
-    }
-
-    function ensureBackTrapState() {
-      if (!fromIndexTransition) return;
-      if (isOnBackTrapState()) return;
-      if (!(window.history && window.history.pushState)) return;
-      window.history.pushState({ __workBackTrap: true }, '', window.location.href);
-    }
-
-    ensureBackTrapState();
-
-    function returnToIndexWithFade(historySteps) {
-      if (isLeavingWithFade) return;
-      isLeavingWithFade = true;
-
-      var overlay = document.getElementById('intro-overlay');
-      var title = document.getElementById('page-title');
-      gsap.killTweensOf([overlay, title]);
-      overlay.style.pointerEvents = 'auto';
-
-      var tl = gsap.timeline({
-        onComplete: function() {
-          sessionStorage.setItem('index-return-fade', 'works');
-          if (historySteps > 0 && window.history.length > historySteps) {
-            window.history.go(-historySteps);
-            return;
-          }
-          window.location.href = 'index.html';
-        }
-      });
-
-      tl.to(title, { opacity: 0, duration: 0.4, ease: 'power2.inOut' }, 0);
-      tl.to(overlay, { opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 0.1);
-    }
-
-    backBtnEl.addEventListener('click', function(e) {
-      e.preventDefault();
-      var steps = fromIndexTransition ? (isOnBackTrapState() ? 2 : 1) : 0;
-      returnToIndexWithFade(steps);
-    });
-
-    window.addEventListener('popstate', function() {
-      if (!fromIndexTransition || isLeavingWithFade) return;
-      returnToIndexWithFade(1);
-    });
-
-
-    
-    function playIntro() {
-      var overlay = document.getElementById('intro-overlay');
-      var title = document.getElementById('page-title');
-      var viewport = document.getElementById('cube-viewport');
-      var backBtn = document.getElementById('back-btn');
-      var rl = document.getElementById('ruler-left');
-      var rr = document.getElementById('ruler-right');
-      var cw = document.getElementById('counter-wrap');
-      var hint = document.getElementById('scroll-hint');
-
-      var fromIndex = fromIndexTransition;
-      sessionStorage.removeItem('work-transition');
-
-      var tl = gsap.timeline();
-      introTl = tl;
-
-      if (fromIndex) {
-        gsap.set(overlay, { opacity: 1 });
-        gsap.set(title, { opacity: 1 });
-        tl.to(overlay, { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.1);
-      } else {
-        gsap.set(overlay, { opacity: 1 });
-        gsap.set(title, { opacity: 0 });
-        tl.to(overlay, { opacity: 0, duration: 0.6, ease: 'power2.out' }, 0);
-        tl.to(title, { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.2);
-      }
-
-      var t0 = fromIndex ? 0.6 : 0.4;
-      tl.to(viewport, { opacity: 1, duration: 1, ease: 'power2.out' }, t0);
-      tl.to(backBtn, { opacity: 1, duration: 0.6, ease: 'power2.out' }, t0 + 0.2);
-      tl.to([rl, rr], { opacity: 1, duration: 0.8, ease: 'power2.out' }, t0 + 0.3);
-      tl.to(cw, { opacity: 1, duration: 0.6, ease: 'power2.out' }, t0 + 0.4);
-      tl.set(hint, { display: 'none' });
-
-      
-      var chevron = document.getElementById('scroll-chevron');
-      tl.to(chevron, { opacity: 1, duration: 0.6, ease: 'power2.out' }, t0 + 0.5);
-      gsap.to(chevron, {
-        y: 6, duration: 0.9, ease: 'power1.inOut', repeat: -1, yoyo: true, delay: t0 + 0.5
-      });
-      tl.to(chevron, { opacity: 0, duration: 0.8, ease: 'power2.in' }, t0 + 5);
-    }
-
-
-    
-    buildCounter();
-    measureCube();
-    syncFaces(0);
-    requestAnimationFrame(render);
-
-    window.addEventListener('resize', measureCube);
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(playIntro);
-    } else {
-      window.addEventListener('load', playIntro);
-    }
-
-    window.addEventListener('pageshow', function(e) {
-      isLeavingWithFade = false;
-      ensureBackTrapState();
-      if (!e.persisted) return;
-      var overlay = document.getElementById('intro-overlay');
-      gsap.killTweensOf(overlay);
-      gsap.set(overlay, { opacity: 0 });
-      overlay.style.pointerEvents = 'none';
-    });
-
-    
-    document.addEventListener('visibilitychange', function() {
-      if (document.hidden) return;
-      if (introTl && introTl.progress() < 1) introTl.progress(1);
-      displayAngle = rawAngle;
-    });
+  // deep link: /works#rehave opens that project
+  var hashI = PROJECTS.findIndex(function (p) { return '#' + p.id === location.hash; });
+  if (hashI >= 0) setTimeout(function () { openCase(hashI); }, 900);
+})();
