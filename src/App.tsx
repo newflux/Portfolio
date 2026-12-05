@@ -59,7 +59,7 @@ function App() {
 
   <div className="scroll-wrap" id="scroll-wrap">
     <section className="hero" id="hero">
-      <h1 className="sr-only" >Santosh V., Founder & CEO of Cogniwire, building Brain-Computer Interfaces (BCI), embedded systems and highly interactive web experiences in Bangalore, India.</h1>
+      <h1 className="sr-only" >Santosh V., Co-Founder & CEO of Cogniwire, building Brain-Computer Interfaces (BCI), embedded systems and highly interactive web experiences in Bangalore, India.</h1>
       <div className="hero-canvas" id="hero-canvas"><PortalShader /></div>
       <EyeHero />
       <div className="hero-content">
@@ -119,7 +119,7 @@ function App() {
           </div>
           <div className="about-meta-row">
             <span className="meta-label">ROLE</span>
-            <a className="meta-value" href="https://cogniwire.tech" target="_blank" rel="noopener">Founder &amp; CEO, Cogniwire</a>
+            <a className="meta-value" href="https://cogniwire.tech" target="_blank" rel="noopener">Co-Founder &amp; CEO, Cogniwire</a>
           </div>
         </div>
 
@@ -181,7 +181,7 @@ function App() {
       <div className="skills-left">
         <div className="skills-subtitle" >Skills</div>
         <div className="skills-text" >
-          Computer Science graduate passionate about building Brain-Computer Interfaces (BCI), embedded hardware, and pushing the limits of web development.
+          Co-founder and Computer Science graduate, building Brain-Computer Interfaces, embedded hardware and the company around them.
         </div>
         <div className="skills-separator"></div>
         <div><a className="skills-contact chr-hover" data-chr="Contact me🞣" href="contact/"
@@ -191,7 +191,20 @@ function App() {
 </svg></div>
       </div>
       <div className="skills-right" id="skills-right">
-        <div className="skill-group open" data-group="frontend">
+        <div className="skill-group open" data-group="business">
+          <div className="skill-header"><span className="skill-header-title">Business & Leadership</span><span className="skill-header-icon"></span></div>
+          <div className="skill-body">
+            <ul className="skill-body-inner">
+              <li>Team Leadership</li>
+              <li>Product Strategy</li>
+              <li>Pitching & Public Speaking</li>
+              <li>Clinical Partnerships</li>
+              <li>Client Delivery</li>
+              <li>Hiring & Operations</li>
+            </ul>
+          </div>
+        </div>
+        <div className="skill-group" data-group="frontend">
           <div className="skill-header"><span className="skill-header-title">Frontend</span><span className="skill-header-icon"></span></div>
           <div className="skill-body">
             <ul className="skill-body-inner">

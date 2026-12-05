@@ -19,7 +19,7 @@
   }
 
   const T = {
-    'meta.description': 'Founder & CEO of Cogniwire, building brain-computer interfaces. Discover my projects in neurotech, embedded systems, ML and web.',
+    'meta.description': 'Co-Founder & CEO of Cogniwire, building brain-computer interfaces. Discover my projects in neurotech, embedded systems, ML and web.',
 
     'index.title': 'Santosh V, Creative Developer',
     'index.h1': 'Santosh V, Creative Developer, Software Engineer in Bangalore, India, specialized in web development, animation and interactive design.',
@@ -77,7 +77,7 @@
     'contact.brief.deliverables': 'Expected deliverables',
 
     'works.title': 'Work, Santosh V',
-    'works.h1': 'Projects by Santosh V, Founder & CEO of Cogniwire: neurotech, embedded systems, ML and web.',
+    'works.h1': 'Projects by Santosh V, Co-Founder & CEO of Cogniwire: neurotech, embedded systems, ML and web.',
 
     'common.aria.back': 'Back to home',
     'common.aria.menu': 'Main navigation',

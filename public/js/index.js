@@ -1716,8 +1716,8 @@ function setupProjectsSection() {
 
   const PROJECTS = {
     'cogniwire': {
-      desc: "My company, Cogniwire LLP. As Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
-      category: 'Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
+      desc: "My company, Cogniwire LLP. As Co-Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP.",
+      category: 'Co-Founder & CEO', year: '2025', tags: ['Neurotech', 'BCI', 'Founder'],
       link: 'https://cogniwire.tech',
       images: ['assets/images/projects/Cogniwire/1.png', 'assets/images/projects/Cogniwire/2.png', 'assets/images/projects/Cogniwire/3.png']
     },

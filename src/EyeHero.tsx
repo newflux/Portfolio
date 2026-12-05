@@ -172,9 +172,9 @@ export default function EyeHero() {
             textAlign: 'center',
           }}
         >
-          <p className="sv-name-static" lang="sa" aria-hidden="true">सन्तोष</p>
+          <p className="sv-name-static" lang="sa" aria-hidden="true">सन्तोषः</p>
         </div>
-        <p ref={subRef} className="sv-name-sub sv-fade" aria-hidden="true">Santosh V.<br />Founder &amp; CEO, Cogniwire</p>
+        <p ref={subRef} className="sv-name-sub sv-fade" aria-hidden="true">Santosh V.<br />Co-Founder &amp; CEO, Cogniwire</p>
 
         {/* ── Layer 3b: the lower cloud bank, drawn over the name so it sits inside the clouds ── */}
         <div style={{

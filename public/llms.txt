@@ -1,6 +1,6 @@
 # Santosh V
 
-> Founder & CEO of Cogniwire (Cogniwire LLP), a Bangalore neurotechnology company building affordable, real-time EEG brain-computer interfaces for psychologists and researchers. Engineer across BCI hardware, signal processing, ML and the web.
+> Co-Founder & CEO of Cogniwire (Cogniwire LLP), a Bangalore neurotechnology company building affordable, real-time EEG brain-computer interfaces for psychologists and researchers. Engineer across BCI hardware, signal processing, ML and the web.
 
 - Cogniwire's EEG prototype has been validated at Spandana Hospital and Bangalore Neural Centre.
 - Leads a 12-person team (hardware, software, design, growth).
@@ -15,7 +15,7 @@
 
 ## Projects
 
-- [Cogniwire](https://santoshv.cogniwire.tech/works#cogniwire): Founder & CEO, 2025. My company, Cogniwire LLP. As Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP. Live: https://cogniwire.tech
+- [Cogniwire](https://santoshv.cogniwire.tech/works#cogniwire): Co-Founder & CEO, 2025. My company, Cogniwire LLP. As Co-Founder & CEO I lead a 12-person team building affordable, real-time EEG neurotechnology for psychologists and researchers, from headset hardware and signal processing to the software clinicians use. Our prototype has been validated at Spandana Hospital and Bangalore Neural Centre. I also designed and engineered cogniwire.tech end-to-end with GSAP. Live: https://cogniwire.tech
 - [Envisys](https://santoshv.cogniwire.tech/works#envisys): Company Website, 2026. Designed and developed the company website for Envisys Technologies, a Bengaluru manufacturer of environmental test chambers for aerospace, automotive and defense. A fast product site covering their full chamber range, testing services, rentals and after-sales support. Live: https://envisystech.com
 - [Madhwa Hrudayavaasa](https://santoshv.cogniwire.tech/works#madhwa): Web Platform, 2026. A high-traffic web platform built for a podcast channel (~15k followers). Integrated custom ASCII art algorithms and automated Google API DevOps pipelines to dynamically fetch and deploy new podcast catalogues instantly upon upload. Live: https://madhwahrudayavaasa.co.in
 - [Rehave](https://santoshv.cogniwire.tech/works#rehave): Neurotech Hardware, 2026. Cogniwire's flagship: a custom EEG headset that assesses and trains cognitive load. My most ambitious hardware-software crossover. I designed, 3D-printed (CAD), and assembled an end-to-end neurotech headset. Engineered custom PCBs to accurately capture brain signals. Currently holding 1 copyright and an active patent process for this cognitive system.
