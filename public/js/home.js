@@ -726,8 +726,8 @@
     },
     madhwa: {
       desc: "A web platform for a podcast channel with ~15k followers. I wrote custom ASCII-art algorithms for the look and wired up a Google API pipeline, so a new episode is live on the site the moment it's uploaded. Nobody touches it; it just runs.",
-      year: '2026', tags: ['API Integration', 'DevOps', 'ASCII Art'], link: 'https://madhwahrudayavaasa.co.in',
-      images: ['assets/images/projects/Madhwa/1.png', 'assets/images/projects/Madhwa/2.png'],
+      year: '2026', tags: ['API Integration', 'DevOps', 'ASCII Art'], link: 'https://madhwahrudayavasa.co.in',
+      images: [1, 2, 3, 4].map((i) => 'assets/images/projects/Madhwa/h' + i + '.webp'),
     },
     rehave: {
       desc: "Cogniwire's flagship, and my favourite thing I've ever built: an EEG headset that measures and trains cognitive load. I designed and 3D-printed the shell, made the custom PCBs that pick up the brain signals, and put the whole thing together. It holds 1 copyright, with a patent on the way.",

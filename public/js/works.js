@@ -100,7 +100,7 @@
   },
   {
     "id": "madhwa",
-    "cover": "/assets/images/projects/Madhwa/2.png",
+    "cover": "/assets/images/projects/Madhwa/h1.webp",
     "title": "Madhwa Hrudayavaasa",
     "desc": "A web platform for a podcast channel with ~15k followers. I wrote custom ASCII-art algorithms for the look and wired up a Google API pipeline, so a new episode is live on the site the moment it's uploaded. Nobody touches it; it just runs.",
     "role": "Web Platform",
@@ -111,10 +111,12 @@
       "ASCII Art"
     ],
     "images": [
-      "/assets/images/projects/Madhwa/1.png",
-      "/assets/images/projects/Madhwa/2.png"
+      "/assets/images/projects/Madhwa/h1.webp",
+      "/assets/images/projects/Madhwa/h2.webp",
+      "/assets/images/projects/Madhwa/h3.webp",
+      "/assets/images/projects/Madhwa/h4.webp"
     ],
-    "link": "https://madhwahrudayavaasa.co.in",
+    "link": "https://madhwahrudayavasa.co.in",
     "stats": [
       [
         "~15k",

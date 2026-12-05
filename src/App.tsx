@@ -151,7 +151,7 @@ function App() {
         <div className="projects-list" id="projects-list">
           <div className="proj-item" data-id="cogniwire" data-img="assets/images/projects/Cogniwire/h1.webp" data-date="09 2025">Cogniwire</div>
           <div className="proj-item" data-id="envisys" data-img="assets/images/projects/Envisys/h1.webp" data-date="11 2026">Envisys</div>
-          <div className="proj-item" data-id="madhwa" data-img="assets/images/projects/Madhwa/1.png" data-date="03 2026">Madhwa</div>
+          <div className="proj-item" data-id="madhwa" data-img="assets/images/projects/Madhwa/h1.webp" data-date="03 2026">Madhwa</div>
           <div className="proj-item" data-id="rehave" data-img="assets/images/projects/Rehave/1.png" data-date="06 2026">Rehave</div>
           <div className="proj-item" data-id="aura-exe" data-img="assets/images/projects/AuraExe/1.png" data-date="08 2026">Aura EXE</div>
           <div className="proj-item" data-id="matha-app" data-img="assets/images/projects/MathaApp/s1.webp" data-date="09 2026">Matha App</div>
